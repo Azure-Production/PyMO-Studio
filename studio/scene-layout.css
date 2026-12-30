@@ -1,0 +1,26 @@
+.guideSwitch{font-size:12px;gap:4px;padding:4px 7px;color:var(--muted)}
+.guideSwitch[aria-pressed=true]{background:var(--soft);color:var(--blue)}
+#canvasBox #canvas{border-radius:0}
+#canvasBox .sceneInfo{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;color:var(--muted);font:12px/24px 'Segoe UI','Microsoft YaHei UI',sans-serif;font-variant-numeric:tabular-nums}
+.sceneCoords{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scenePages{display:flex;align-items:center;white-space:nowrap;margin-left:auto}
+.scenePages button{width:22px;height:23px}
+.sceneGrid,.sceneRegion,.sceneCross{display:none;position:absolute;pointer-events:none;z-index:11}
+.showGuides :is(.sceneGrid,.sceneRegion,.sceneCross){display:block}
+.showGuides .pms-view{cursor:crosshair}
+.showGuides .sceneGrid{inset:0;background-image:linear-gradient(to right,#a7edff50 var(--hairline),transparent var(--hairline)),linear-gradient(to bottom,#a7edff50 var(--hairline),transparent var(--hairline));background-size:10% 10%}
+.showGuides .sceneRegion{outline:var(--hairline) dashed #ffcd71;outline-offset:calc(-1 * var(--hairline))}
+.showGuides .sceneCross{background:#fff;box-shadow:0 0 2px #1238}
+.showGuides .sceneCross.vertical{top:0;bottom:0;width:var(--hairline)}
+.showGuides .sceneCross.horizontal{left:0;right:0;height:var(--hairline)}
+#canvasBox.showGuides .pms-stage :is(.pms-choice,.pms-dialog,.pms-speaker,.pms-layer){outline:var(--hairline) solid #4cffff;outline-offset:calc(-1 * var(--hairline))}
+#canvasBox.showGuides .pms-choices:not([data-command=sel]) .pms-choice{touch-action:none;cursor:move}
+#canvasBox.showGuides .pms-choices .pms-choice:hover{background:#60ffed29}
+.sceneLarge.dialog{height:88vh}
+.sceneLarge.dialog>.body{padding:0;flex:1;display:flex;background:#0e1019}
+.sceneLarge #canvasBox{flex:1;display:flex;flex-direction:column;min-width:0;padding:0;overflow:auto}
+.sceneLarge #canvasBox #canvas{width:100%;max-height:none;flex:1;min-height:0;aspect-ratio:auto!important;box-shadow:none}
+.sceneLarge #canvasBox.oneToOne #canvas{flex:none}
+.sceneLarge .sceneInfo{position:sticky;left:0;bottom:0;width:100%;background:var(--paper);padding:0 16px;flex:none}
+.sceneLarge header .borderBtn{font-size:12px;font-weight:500}
+

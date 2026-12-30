@@ -1,0 +1,28 @@
+#title {{TITLE}} · 第一个场景
+#bg canvas,BG_ALPHA,450
+#chara 0,guide,50,1,350
+#say 向导,试着改写这句对白，再按 F5 试玩。在编辑器里按 Shift+F1 打开使用手册。
+#say 没有写角色名的句子会显示为旁白。
+#say 我,我想让读者决定接下来发生什么。
+#chara_up 0
+#say 向导,那就从两个选项开始。你想先学哪一步？
+
+#sel 2
+修改选项文字
+修改分支标签
+#if FSEL=0,goto ROUTE_A
+#goto ROUTE_B
+
+#label ROUTE_A
+#chara_cls a,300
+#say 在 #sel 2 下面，直接改写这两行选项。
+#say 第一个选项对应 FSEL=0，第二个对应 FSEL=1。
+#goto ENDING
+
+#label ROUTE_B
+#say 向导,把标签 ROUTE_B 改成新的名字时，也要改上一处跳转目标。
+#say 向导,例如把 #label ROUTE_B 和 #goto ROUTE_B 中的 ROUTE_B 同时改成 NEXT。
+#say 按 F7 检查，确认所有跳转都能找到目标。
+
+#label ENDING
+#change epilogue

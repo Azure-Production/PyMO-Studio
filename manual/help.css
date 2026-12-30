@@ -1,0 +1,24 @@
+body{margin:0;background:white;color:#233044;font:16px/1.85 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;word-wrap:break-word}
+.sheet{margin:24px auto;padding:0 6%;max-width:860px}
+h1,h2,h3{line-height:1.45;color:#182942;margin:22px 0 12px}
+h1{font-size:26px}h2{font-size:20px}h3{font-size:17px}
+p,ul,ol{margin:12px 0}li{margin:5px 0}ol,ul{padding-left:27px}
+a{color:#176c7f;text-decoration:none}a:hover,a:focus{text-decoration:underline}
+code,pre{font:15px/1.7 Consolas,"Microsoft YaHei",monospace;word-break:break-all}
+code{background:#eaf4f6;color:#105a63;padding:1px 4px;border-radius:4px}
+pre{padding:15px 18px;border-left:4px solid #40a7a4;background:#f0f6f9;color:#183b53;white-space:pre-wrap;overflow:auto}
+.crumb{font-size:14px;color:#536778}.next{margin:28px 0;padding:16px 0;border-top:1px solid #d7e1e8}
+.quick a{display:inline-block;padding:6px 12px;margin:3px 7px 3px 0;background:#e5f5f3;border-radius:6px;font-size:15px}
+/* Web */
+*{box-sizing:border-box}nav{position:fixed;inset:0 auto 0 0;width:300px;padding:20px 25px;background:#f6f9fb;border-right:1px solid #dbe6eb;overflow:auto}
+.brand{display:block;width:183px;line-height:0;margin-bottom:18px;padding:7px 8px;background:white;border-radius:6px}
+nav label,nav h2,.crumb{font-size:13px;color:#617487;font-weight:600}nav h2{margin:27px 0 10px;border-bottom:1px solid #dbe6eb;padding-bottom:7px}
+nav input{font:inherit;font-size:14px;border:1px solid #c1d2d8;border-radius:6px;padding:7px 11px;display:block;width:100%;margin-top:4px}
+nav input:focus{outline:2px solid #40a7a4}#status{font-size:13px;color:#176c7f}
+nav h3{margin-top:17px;font-size:15px}.chapter a:not([hidden]){display:block;font-size:14px;line-height:1.6;padding:4px 0}
+main{margin-left:300px;padding:36px clamp(30px,6vw,110px) 90px;max-width:1120px}
+.intro h1{font-size:34px;margin-top:10px}article h1{border-top:1px solid #dbe6eb;margin-top:44px;padding-top:32px}
+section{scroll-margin-top:20px}section:target h2{color:#176c7f}section h2{margin-top:29px}
+.top{position:fixed;bottom:12px;right:12px;font-size:14px;background:white;border:1px solid #dbe6eb;border-radius:16px;padding:4px 12px}
+@media(max-width:760px){nav{position:relative;width:100%;max-height:42vh;border-bottom:1px solid #dbe6eb}main{margin-left:0;padding:24px 20px 70px}.brand{display:none}}
+@media print{nav,.top,.quick{display:none}main{margin:0;padding:0}article{break-before:page}h1,h2{break-after:avoid}pre,li{break-inside:avoid}body{font-size:11pt}}

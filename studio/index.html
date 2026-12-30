@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' pymo: data:; media-src 'self' pymo:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-src 'none'; connect-src 'none'"
+    />
+    <title>PyMO Studio</title>
+    <link rel="stylesheet" href="import-ui.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="stage.css" />
+    <link rel="stylesheet" href="stage-menu.css" />
+    <link rel="stylesheet" href="stage-dialog.css" />
+    <link rel="stylesheet" href="font-editor.css" />
+    <link rel="stylesheet" href="translate-ui.css" />
+    <link rel="stylesheet" href="map.css" />
+    <link rel="stylesheet" href="preview.css" />
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="references.css" />
+    <link rel="stylesheet" href="game-info.css" />
+    <link rel="stylesheet" href="scene-layout.css" />
+    <link rel="stylesheet" href="brand.css" />
+    <link rel="stylesheet" href="studio-identity.css" />
+    <link rel="stylesheet" href="agent-ui.css" />
+    <link rel="stylesheet" href="context.css" />
+    <link rel="stylesheet" href="insert-ribbon.css" />
+    <link rel="stylesheet" href="tour.css" />
+    <link rel="stylesheet" href="renderer-compression.css" />
+    <link rel="stylesheet" href="project-format.css" />
+  </head>
+  <body>
+    <div id="shell">
+      <header id="titlebar">
+        <div class="brand"><img src="brand/lockup-dark.png" alt="PyMO Studio" /></div>
+        <section id="quick"></section>
+        <div class="spacer"></div>
+        <div id="caption"></div>
+        <div class="spacer"></div>
+        <section id="winKeys"></section>
+      </header>
+      <nav id="ribbonbar">
+        <div id="categories"></div>
+        <div class="spacer"></div>
+        <div id="primary"></div>
+      </nav>
+      <div id="ribbon"></div>
+      <main id="workspace">
+        <aside id="side">
+          <div class="paneHead">
+            <strong>工程资源</strong>
+            <div id="sideKeys"></div>
+          </div>
+          <div class="search">
+            <i data-lucide="search"></i
+            ><input
+              id="resourceFilter"
+              type="search"
+              placeholder="筛选脚本与素材"
+              aria-label="筛选脚本与素材"
+            />
+          </div>
+          <div id="tree"></div>
+          <div id="sideFoot"></div>
+        </aside>
+        <div class="grip" id="lg"></div>
+        <section id="center">
+          <div id="fileHead">
+            <div id="files"></div>
+            <div id="addTab"></div>
+          </div>
+          <div id="docBar">
+            <div id="crumb"></div>
+            <div class="spacer"></div>
+            <div id="modes" class="segments"></div>
+          </div>
+          <div id="author">
+            <div id="source"></div>
+            <div id="story" hidden></div>
+          </div>
+          <div id="console">
+            <div id="dockHead">
+              <div id="dockTabs"></div>
+              <div class="spacer"></div>
+              <div id="dockKeys"></div>
+            </div>
+            <div id="dockBody"></div>
+          </div>
+        </section>
+        <div class="grip" id="rg"></div>
+        <aside id="right">
+          <div class="paneHead">
+            <strong><i data-lucide="monitor-play"></i><span id="previewTitle">场景预览</span></strong>
+            <div id="previewKeys"></div>
+          </div>
+          <div id="canvasBox"><div id="canvas"></div></div>
+          <div id="transport"></div>
+          <div id="sourcePreview" hidden></div>
+          <div class="paneHead" id="insHead">
+            <div id="inspectTabs"></div>
+            <span id="where"></span>
+          </div>
+          <div id="inspector"></div>
+        </aside>
+      </main>
+      <footer id="status">
+        <div id="health"></div>
+        <span id="saveState"></span>
+        <span id="projectFormat" class="project-format" aria-live="polite"></span>
+        <button type="button" id="agentReload" hidden>重新载入工程</button>
+        <div class="spacer"></div>
+        <span id="position"></span><span id="wordCount"></span><span id="encoding">UTF-8</span
+        ><span id="ratio"></span>
+        <div id="zoom"></div>
+      </footer>
+    </div>
+    <div id="player" hidden></div>
+    <div id="toasts" role="status"></div>
+    <div id="boot" role="status" aria-live="polite"><span id="boot-status"></span></div>
+    <script src="credits.js"></script>
+    <script src="import-ui.js"></script>
+    <script src="preview-window.js"></script>
+    <script src="icons.js"></script>
+    <script src="engine.js"></script>
+    <script src="yukimi-reference.js"></script>
+    <script src="editor.js"></script>
+    <script src="stage-metrics.js"></script>
+    <script src="stage-fonts.js"></script>
+    <script src="stage-dialog.js"></script>
+    <script src="stage-menu.js"></script>
+    <script src="stage-geometry.js"></script>
+    <script src="stage.js"></script>
+    <script src="translate-ui.js"></script>
+    <script src="map.js"></script>
+    <script src="ui.js"></script>
+    <script src="inspector.js"></script>
+    <script src="preview.js"></script>
+    <script src="references.js"></script>
+    <script src="references-ui.js"></script>
+    <script src="history-ui.js"></script>
+    <script src="recovery-ui.js"></script>
+    <script src="renderer-layout.js"></script>
+    <script src="renderer-yukimi-preview.js"></script>
+    <script src="renderer-context.js"></script>
+    <script src="renderer-object-menus.js"></script>
+    <script src="renderer-workspace.js"></script>
+    <script src="renderer-authoring.js"></script>
+    <script src="renderer-font-picker.js"></script>
+    <script src="renderer-fonts.js"></script>
+    <script src="renderer-info.js"></script>
+    <script src="renderer-assets.js"></script>
+    <script src="renderer-compression.js"></script>
+    <script src="renderer-agent.js"></script>
+    <script src="renderer-cpymo.js"></script>
+    <script src="tour.js"></script>
+    <script src="renderer.js"></script>
+  </body>
+</html>

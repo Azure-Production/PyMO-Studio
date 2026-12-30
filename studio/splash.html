@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'"
+    />
+    <title>PyMO Studio</title>
+    <link rel="stylesheet" href="studio-identity.css" />
+    <link rel="stylesheet" href="splash.css" />
+  </head>
+  <body id="boot">
+    <main class="splash">
+      <img
+        class="splash-photo"
+        src="brand/startup.jpg"
+        alt="PyMO Studio · Azure Production By KonataLover"
+        draggable="false"
+      />
+      <img class="night-product" src="brand/lockup-dark.png" alt="" draggable="false" />
+      <section class="splash-body">
+        <div class="loading-line" role="status">
+          <i></i><span id="boot-status">正在打开工程…</span>
+        </div>
+        <div class="studio-rights"></div>
+        <div class="splash-sources">
+          基于 PyMO、CPyMO · 参考 CPyMO-GUITool<br />与 CPyMO-YukimiScript-Template
+        </div>
+      </section>
+      <div class="night-studio">
+        <div class="azure-word"></div>
+        By KonataLover
+      </div>
+    </main>
+    <script src="credits.js"></script>
+    <script src="splash-view.js"></script>
+  </body>
+</html>

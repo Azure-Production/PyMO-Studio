@@ -1,0 +1,22 @@
+﻿#title Eden樂園
+#fade_out #000000,0
+#bg title,BG_NOFADE,0
+#chara_y 0,0,jacket,55,0,1,1,cover,66.6,11.4,2,0
+#text 简体中文汉化 ©2025,70.5,70.3,99,76,#925531,5,1
+#fade_in 2000
+#waitkey
+#text_off
+#change ch01
+
+; Eden樂園 · ©Team Eye Mask 2005
+; 原作：Project EDEN 制作委员会
+; 乐园-EDEN 汉化成员 · 简体中文汉化 ©2025
+; 程序：无事忙、冬寂
+; 翻译：无事忙、镜子、咕子、寄河景、白钟沙罗、カロモリモキナエ、NNyarlathotep、威严、Apathie、理理
+; 校对：无事忙、镜子、NNyarlathotep、白钟沙罗、Ki!、威严、bluebell
+; 特别鸣谢：云汉化平台 Paratranz、CrystalTile2、IDA Pro、OllyDebug、WinHex、python、ppsspp、PBP Unpacker
+; 汉化补丁免费提供，仅供日语学习交流，禁止商用。转载时请保留完整的补丁文件和制作声明。
+; 乐园-EDEN 汉化发布【PC/PSP】 · 画外之音-旁白 · 2025年3月23日
+; 发布视频：https://www.bilibili.com/video/BV1QRokYsENQ/
+; 发布专栏：https://www.bilibili.com/opus/1047527443914555399
+; ParaTranz 项目：https://paratranz.cn/projects/13773

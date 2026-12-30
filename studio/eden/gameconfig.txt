@@ -1,0 +1,26 @@
+﻿gametitle,Eden樂園\n©Team Eye Mask 2005 · 汉化 ©2025
+engineversion,1.2
+platform,pygame
+scripttype,pymo
+startscript,start
+imagesize,960,544
+fontsize,21
+fontaa,1
+textcolor,#372D24
+textspeed,3
+prefetching,1
+playvideo,1
+nameboxorig,16,2
+msglr,243,27
+msgtb,24,23
+bgformat,.png
+charaformat,.png
+charamaskformat,.png
+bgmformat,.ogg
+seformat,.wav
+voiceformat,.ogg
+bgmvolume,5
+vovolume,5
+bgmfade,1000
+msgwrap,zh
+msglineheight,40

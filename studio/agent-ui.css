@@ -1,0 +1,124 @@
+.agent-panel .body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-block: 14px;
+}
+.agent-panel .body > * {
+  flex: none;
+  min-width: 0;
+}
+.agent-panel .agent-path {
+  flex: 1;
+  min-width: 120px;
+  font-size: 12px;
+  color: var(--muted);
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+.agent-panel .agent-status {
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--soft);
+  color: var(--blue);
+  font-size: 12px;
+}
+.agent-clients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  background: var(--base);
+  padding: 4px;
+  border-radius: 7px;
+}
+.agent-clients button {
+  flex: 1 0 23%;
+  min-height: 31px;
+  white-space: normal;
+  color: var(--muted);
+  font-weight: 600;
+}
+.agent-panel .agent-fields {
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+.agent-panel .agent-fields[hidden] {
+  display: none;
+}
+.agent-clients button[aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--blue);
+  box-shadow: 0 1px 4px #142e6226;
+}
+.agent-description,
+.agent-detail,
+.agent-result {
+  user-select: text;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.agent-write {
+  cursor: pointer;
+  font-weight: 600;
+}
+.agent-write input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+.agent-panel .agent-preview {
+  border: 1px solid var(--rule);
+  padding: 10px 12px;
+  border-radius: 7px;
+}
+.agent-panel .agent-preview button,
+.agent-panel .body .borderBtn {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+.agent-panel .agent-preview pre {
+  background: var(--base);
+  padding: 8px 10px;
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.agent-panel pre.agent-code {
+  max-height: clamp(76px, 16vh, 150px);
+  margin-bottom: 10px;
+}
+.agent-panel pre.agent-prompt {
+  max-height: clamp(55px, 10vh, 100px);
+  font-family: inherit;
+}
+.agent-panel .agent-detail {
+  flex: 1;
+  min-width: 175px;
+  font-size: 12px;
+}
+.agent-detail summary {
+  color: var(--blue);
+  cursor: pointer;
+}
+.agent-panel .agent-result:not(:empty) {
+  margin-top: 8px;
+}
+.agent-feedback {
+  font-size: 12px;
+  color: var(--blue);
+  overflow-wrap: anywhere;
+}
+#status #agentReload {
+  border: 1px solid #ffffff70;
+  height: 21px;
+}
+@media (max-height: 720px) {
+  .agent-panel .body {
+    gap: 8px;
+    padding-block: 10px;
+  }
+  .agent-panel > header,
+  .agent-panel > footer {
+    padding-block: 9px;
+  }
+}

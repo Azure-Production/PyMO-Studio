@@ -1,0 +1,152 @@
+/* System appearance is live: Windows/Electron can change this while the editor is open.
+   Keep the game stage, artwork, video and the viewer's explicit white background intact. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --blue: #99bcff; --hover: #2d3b54; --soft: #263958;
+    --ink: #e3eaf7; --muted: #a5b4cb; --rule: #354259;
+    --paper: #1c2433; --base: #141b28; --elevated: #232e40;
+    --line: #485872; --selection: #365789; --focus: #85acff;
+    --primary: #375fc8; --primary-hover: #426bd5;
+    --danger: #ff999c; --warning: #fbc47a; --success: #6ddbc2;
+    background: var(--base);
+  }
+  * {scrollbar-color:#51627b transparent}
+  ::selection {background:var(--selection); color:#fff}
+  #boot,#workspace,#fileHead,#story,.segments {background:var(--base)}
+  #boot,#boot b,#categories button.active,#primary button:first-child,.commandTitle svg,
+  .fileTab>.lucide,.ingest-actions b,.av-grid button>svg {color:var(--blue)}
+  #titlebar,#status {background:#192e58}
+  #ribbonbar,#side {background:#182030}
+  #ribbon,.dialog,.sticky,.shot,.fileTab.active,.assetViewer,.av-frame,.av-deck {background:var(--paper)}
+  #ribbon,#docBar,#dockHead,#insHead,.layerRow,.optionBtn,.av-deck {border-color:var(--rule)}
+  .command svg,.cluster button svg,.treeItem svg:nth-child(2),.treeItem.entry svg {
+    color:color-mix(in srgb,var(--accent,#537fe5) 58%,white);
+  }
+  .treeItem.active,.command.accent,.treeItem .badge,.cmdTag,.note,.ingest-counts span,
+  .av-grid button>svg,.av-group [aria-pressed=true] {background:var(--soft); color:var(--blue)}
+  .note {color:#c2d8ff}
+  .fileTab.active,.shot b {color:#b6cfff}
+  .segments button.active {background:#33486a; color:#e0edff}
+  .fileTab:hover,.shot:hover,.borderBtn:hover,.av-btn:hover {background:var(--hover); color:var(--blue)}
+  .treeItem img,.layerRow img,.thumbgrid img,.assetBig {background:#303c50}
+  #side .search svg,#where,#dockTabs button:not(.active),#inspectTabs button:not(.active),
+  .treeItem b,.treeItem .chev,.fileTab,.group>span,.segments button,.shot .num,.hint,
+  .issue small,.clearRow,.log,.empty,.optionBtn small,.av-hint,.treeDoc .iconBtn {color:var(--muted)}
+  .field,.ingest-all,.av-btn,.av-head .iconBtn,.av-tools .iconBtn,.av-footer {color:#c2cee3}
+  .field>input,.field>textarea,.field>select,input,textarea,select,.dialog pre,.codeBox {
+    background:var(--base); color:var(--ink); border-color:var(--line);
+  }
+  input::placeholder,textarea::placeholder {color:#8d9fba}
+  input:focus,textarea:focus,select:focus {border-color:var(--focus); box-shadow:0 0 0 2px #86afff24}
+  button:focus-visible {outline-color:var(--focus)}
+  button:active {background:var(--selection)}
+  .borderBtn,.ingest-actions .optionBtn {background:var(--elevated); border-color:var(--line)}
+  .ingest-actions .optionBtn:hover {background:var(--hover); border-color:var(--focus)}
+  .fill {background:var(--primary)}
+  .fill:hover {background:var(--primary-hover)}
+  .bad,.dialog .formError {color:var(--danger)}
+  .warn,.av-message svg {color:var(--warning)}
+  .ok,.clearRow svg {color:var(--success)}
+  .dialog,.assetViewer,dialog.ptx-dialog,dialog.ptx-confirm,dialog.pymap-dialog {box-shadow:0 24px 84px #0008}
+  .dialog::backdrop,.assetViewer::backdrop,dialog.ptx-dialog::backdrop,dialog.ptx-confirm::backdrop,
+  dialog.pymap-dialog::backdrop {background:#050912a6}
+  .dialog>footer,.av-footer {background:#192130}
+  .toast {background:#34486a; box-shadow:0 4px 22px #0006}
+  .toast.error {background:#8a3242}
+  .spin {border-color:var(--line);border-top-color:var(--blue)}
+
+  /* Text editor, search, completions, diagnostics and storyboard. */
+  #source .cm-editor,#source .cm-gutters {background:var(--base);color:var(--ink)}
+  #source .cm-gutters {color:#8c9bb4}
+  #source .cm-content {caret-color:var(--blue)}
+  #source .cm-cursor,#source .cm-dropCursor {border-left-color:var(--blue)}
+  #source .cm-activeLine,#source .cm-activeLineGutter {background:#21304a}
+  #source .cm-activeLineGutter {color:#bbd1ff}
+  #source .cm-selectionBackground {background:var(--selection)!important}
+  #source .cm-selectionMatch {background:#457b776b}
+  #source .cm-searchMatch {background:#97713380;outline:1px solid #d6a553}
+  #source .cm-searchMatch-selected {background:#b97526a1;outline-color:#fbd490}
+  #source .cm-panels,#source .cm-tooltip,#source .cm-panel,#source .cm-search .cm-button,
+  #source .cm-button {background:var(--elevated);color:var(--ink);border-color:var(--line)}
+  #source .cm-textfield,#source .cm-search input[type=text],#source .cm-search input[type=search] {
+    background:var(--base); color:var(--ink);border-color:var(--line);
+  }
+  #source .cm-tooltip-autocomplete li[aria-selected] {background:var(--selection);color:#fff}
+  #source .cm-tooltip-lint .cm-diagnostic,#source .cm-lintRange {color:inherit}
+  #source .cm-tooltip {box-shadow:0 4px 20px #0006}
+  .tok-dialog {color:#91baff}
+  .tok-picture,.tok-value {color:#70d8df}
+  .tok-title,.tok-branch,.tok-label {color:#c7a4ff}
+  .tok-audio {color:#f4a3d0}
+  .tok-other {color:#a8b4ff}
+  .tok-unknown {color:var(--danger)}
+  .tok-speaker {color:#ffb184}
+  .tok-heading {color:#d8e1ff}
+  .tok-number {color:#ffcb88}
+  .tok-sep,.tok-comment {color:#96a6be}
+  .tok-choice {color:#8bdeb0}
+
+  /* Resource viewer. Only its checkerboard follows the palette. */
+  .av-category {color:color-mix(in srgb,var(--tone,#537fe5) 44%,white)}
+  .av-head button:last-child:hover:not(.av-next) {color:#fff;background:#b33239}
+  .av-viewport[data-kind=image][data-backdrop='0'] {
+    background:repeating-conic-gradient(#222c3d 0 25%,#303c50 25% 50%) 50% / 24px 24px;
+  }
+  .av-viewport[data-kind=text],.av-viewport[data-kind=audio],.av-message {background:var(--base);color:var(--ink)}
+  .av-art {background:color-mix(in srgb,var(--art) 22%,var(--paper));color:color-mix(in srgb,var(--art) 44%,white)}
+  .av-deck {box-shadow:0 12px 36px #0003}
+
+  /* Translation workspace and confirmation dialogues. */
+  dialog.ptx-dialog,dialog.ptx-confirm,dialog.pymap-dialog {color-scheme:dark; background:var(--paper);color:var(--ink);border-color:var(--line)}
+  .ptx-dialog .ptx-shell,.ptx-dialog .ptx-pane-body,.ptx-dialog .ptx-code,
+  .ptx-dialog .ptx-gutter {background:var(--base);color:var(--ink);border-color:var(--rule)}
+  .ptx-dialog :is(.ptx-header,.ptx-tools,.ptx-pane,.ptx-pane-head,.ptx-results,.ptx-tabs,.ptx-footer),
+  .ptx-dialog button.ptx-issue,.ptx-dialog .ptx-asset,.ptx-dialog .ptx-record {
+    background:var(--paper);color:var(--ink);border-color:var(--rule);
+  }
+  .ptx-dialog .ptx-title,.ptx-dialog .ptx-pane-title {color:var(--ink)}
+  .ptx-dialog :is(.ptx-subhead,.ptx-caption,.ptx-option-note,.ptx-pane-description,.ptx-pane-stats,
+  .ptx-totals,.ptx-gutter,.ptx-nothing,.ptx-ref,.ptx-excerpt,.ptx-status),.ptx-dialog button.ptx-tab {
+    color:var(--muted);border-color:var(--rule);
+  }
+  .ptx-dialog .ptx-detail,.ptx-dialog .ptx-code,.pymap-dialog .pymap-viewport {scrollbar-color:#51627b transparent}
+  .ptx-dialog .ptx-code::selection {color:white;background:var(--selection)}
+  .ptx-dialog :is(button,input,select) {background:var(--elevated);color:var(--ink);border-color:var(--line)}
+  .ptx-dialog button.ptx-plain,.ptx-dialog button.ptx-close {color:var(--blue)}
+  .ptx-dialog button:hover:not(:disabled),.ptx-dialog button.ptx-issue:hover:not(:disabled),
+  .ptx-dialog button.ptx-tab[aria-pressed=true] {background:var(--hover);color:var(--blue);border-color:var(--line)}
+  .ptx-dialog .ptx-pane:focus-within {border-color:var(--focus);box-shadow:0 0 0 1px #85acff2b}
+  .ptx-dialog button.ptx-primary {background:var(--primary);border-color:var(--primary);color:white}
+  .ptx-dialog button.ptx-primary:hover:not(:disabled) {background:var(--primary-hover);border-color:var(--primary-hover);color:white}
+  .ptx-dialog .ptx-availability,.ptx-dialog .ptx-line,.ptx-dialog [data-level=warn],
+  .ptx-dialog .ptx-status[data-level=warn],.ptx-dialog .ptx-pane-description[data-stale=true] {color:var(--warning)}
+  .ptx-dialog .ptx-availability[data-present=true],.ptx-dialog [data-level=good],.ptx-dialog .ptx-status[data-level=good] {color:var(--success)}
+  .ptx-dialog .ptx-status[data-level=error] {color:var(--danger)}
+
+  /* Story map, including the SVG paths, arrowheads and captions. */
+  .pymap-dialog :is(.pymap-head,.pymap-nav,.pymap-sidebar,.pymap-legend,.pymap-foot) {border-color:var(--rule)}
+  .pymap-dialog :is(.pymap-summary,.pymap-matches,.pymap-legend,.pymap-section,.pymap-row,
+  .pymap-desc,.pymap-excerpt,.pymap-foot,.pymap-empty) {color:var(--muted)}
+  .pymap-dialog button,.pymap-dialog input,.pymap-dialog button.pymap-node {background:var(--elevated);border-color:var(--line);color:var(--ink)}
+  .pymap-dialog button.pymap-script,.pymap-dialog button.pymap-problem-link {background:transparent}
+  .pymap-dialog button.pymap-here,.pymap-dialog button:hover,.pymap-dialog button:focus-visible {background:var(--hover);color:var(--blue)}
+  .pymap-dialog button.pymap-problem-link,.pymap-dialog .pymap-warn,.pymap-dialog .pymap-problem {color:var(--warning)}
+  .pymap-dialog .pymap-viewport {background-color:var(--base);background-image:radial-gradient(#3a465c .9px,transparent 1px)}
+  .pymap-dialog .pymap-lines text {stroke:var(--base)}
+  .pymap-dialog .pymap-lines [stroke='#3458ce'] {stroke:#8bb1ff}
+  .pymap-dialog .pymap-lines [fill='#3458ce'] {fill:#8bb1ff}
+  .pymap-dialog .pymap-lines [stroke='#ad6d23'] {stroke:#edb36e}
+  .pymap-dialog .pymap-lines [fill='#ad6d23'] {fill:#edb36e}
+  .pymap-dialog .pymap-lines [stroke='#127e75'] {stroke:#66cebe}
+  .pymap-dialog .pymap-lines [fill='#127e75'] {fill:#66cebe}
+  .pymap-dialog .pymap-legend-item::before {background:color-mix(in srgb,var(--map-color) 55%,white)}
+  .pymap-dialog .pymap-node[data-kind=file] {background:var(--primary);color:white;border-color:#7397ec}
+  .pymap-dialog .pymap-node[data-kind=choice] {background:#322b4e;border-color:#736297}
+  .pymap-dialog .pymap-node[data-kind=choice] .pymap-desc {color:#d6c6ff}
+  .pymap-dialog .pymap-node[data-kind=if] {background:#253955;border-color:#506f9c}
+  .pymap-dialog .pymap-node[data-kind=change],.pymap-dialog .pymap-node[data-kind=call] {background:#18393b;border-color:#367f7c}
+  .pymap-dialog .pymap-badge {color:var(--blue)}
+  .pymap-dialog button.pymap-node:hover,.pymap-dialog .pymap-node.pymap-neighbor {border-color:var(--focus);box-shadow:0 0 0 2px #85acff35}
+  .pymap-dialog button.pymap-current,.pymap-dialog button.pymap-selected {outline-color:var(--focus)}
+}
