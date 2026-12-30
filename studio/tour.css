@@ -1,0 +1,245 @@
+/* First-run introduction and in-place coaching share the editor's live palette. */
+.tour-welcome,
+.tour-layer {
+  color: var(--ink);
+  padding: 0;
+  border: 0;
+}
+.tour-welcome[open] {
+  display: grid;
+  grid-template-columns: 225px 1fr;
+  width: min(608px, 94vw);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow:
+    0 20px 80px #06183b55,
+    0 0 0 1px #7895c536;
+}
+.tour-welcome::backdrop {
+  background: #07173480;
+  backdrop-filter: blur(3px);
+}
+.welcome-art {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 25% 10%, #f3fcff 0%, transparent 60%),
+    linear-gradient(152deg, #cdeaff, #8ebaff);
+}
+.welcome-orbit,
+.welcome-orbit::after {
+  position: absolute;
+  width: 262px;
+  height: 262px;
+  border: 1px solid #fff9;
+  border-radius: 50%;
+}
+.welcome-orbit::after {
+  content: '';
+  inset: 28px;
+  width: auto;
+  height: auto;
+  background: #f2f9ff35;
+}
+.welcome-mascot {
+  width: 76%;
+  aspect-ratio: 1;
+  background: url('brand/mascot.png') center / contain no-repeat;
+  filter: drop-shadow(0 12px 10px #174b9942);
+  transform: rotate(-6deg);
+}
+.welcome-art > svg.lucide {
+  position: absolute;
+  color: #fff;
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.65;
+}
+.welcome-art svg:nth-of-type(1) {
+  left: 15%;
+  top: 23%;
+}
+.welcome-art svg:nth-of-type(2) {
+  right: 15%;
+  top: 15%;
+  transform: rotate(12deg);
+  width: 32px;
+  height: 32px;
+}
+.welcome-art svg:nth-of-type(3) {
+  left: 21%;
+  bottom: 14%;
+  transform: rotate(-12deg);
+}
+.welcome-copy {
+  padding: 36px 32px 26px;
+}
+.tour-kicker,
+.tour-progress {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 600;
+}
+.welcome-copy h1 {
+  font-size: 24px;
+  margin: 8px 0;
+  font-weight: 600;
+}
+.welcome-copy p {
+  text-wrap: balance;
+}
+.welcome-copy p,
+.tour-card p {
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 8px 0 19px;
+  overflow-wrap: anywhere;
+}
+.welcome-item,
+.welcome-actions,
+.tour-actions,
+.tour-progress,
+.tour-bars {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.welcome-item {
+  margin: 10px 0;
+}
+.welcome-item svg.lucide {
+  color: var(--blue);
+  width: 18px;
+  height: 18px;
+}
+.welcome-actions {
+  margin: 30px 0 14px;
+  justify-content: space-between;
+}
+.welcome-actions .fill {
+  gap: 12px;
+  padding: 10px 21px;
+}
+.welcome-tip {
+  font-size: 12px;
+  color: var(--muted);
+}
+.tour-link {
+  padding: 6px;
+  margin-left: -6px;
+  color: var(--muted);
+}
+.tour-layer[open] {
+  position: fixed;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  inset: 0;
+  margin: 0;
+  z-index: 1000;
+  pointer-events: none;
+  background: none;
+  overflow: hidden;
+}
+#shell.touring,
+#shell.touring * {
+  pointer-events: none !important;
+}
+#shell.touring [data-tour-target],
+#shell.touring #winKeys button {
+  pointer-events: auto !important;
+  cursor: pointer;
+}
+.tour-ring {
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 2px solid #fff;
+  box-shadow:
+    0 0 0 3px #418aff,
+    0 0 0 200vmax #07173193;
+}
+.tour-card {
+  position: absolute;
+  pointer-events: auto;
+  width: 320px;
+  padding: 19px 21px;
+  border-radius: 13px;
+  background: var(--paper);
+  box-shadow: 0 12px 42px #05173e46;
+}
+.tour-card::before {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--paper);
+  transform: rotate(45deg);
+}
+.tour-card[data-side='right']::before {
+  left: -8px;
+  top: calc(var(--tip-y) - 8px);
+}
+.tour-card[data-side='left']::before {
+  right: -8px;
+  top: calc(var(--tip-y) - 8px);
+}
+.tour-card[data-side='below']::before {
+  top: -8px;
+  left: calc(var(--tip-x) - 8px);
+}
+.tour-card[data-side='above']::before {
+  bottom: -8px;
+  left: calc(var(--tip-x) - 8px);
+}
+.tour-progress {
+  justify-content: space-between;
+}
+.tour-bars {
+  gap: 4px;
+}
+.tour-bars i {
+  height: 4px;
+  width: 14px;
+  border-radius: 2px;
+  background: var(--rule);
+}
+.tour-bars .filled {
+  background: var(--blue);
+}
+.tour-card h2 {
+  margin: 12px 0 0;
+  font-size: 19px;
+  font-weight: 600;
+}
+.tour-actions button {
+  min-height: 32px;
+}
+@media (prefers-color-scheme: dark) {
+  .welcome-art {
+    background:
+      radial-gradient(ellipse at 25% 10%, #345694, transparent 67%),
+      linear-gradient(152deg, #163369, #0e2143);
+  }
+  .welcome-orbit,
+  .welcome-orbit::after {
+    border-color: #a1c9ff61;
+  }
+  .welcome-orbit::after {
+    background: #729cff16;
+  }
+  .welcome-art > svg.lucide {
+    color: #b2d3ff;
+  }
+  .tour-ring {
+    border-color: #bedaff;
+    box-shadow:
+      0 0 0 3px #4088f4,
+      0 0 0 200vmax #010713a1;
+  }
+}

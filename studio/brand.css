@@ -1,0 +1,17 @@
+/* The title bar and the scene viewport always have a dark background. */
+.brand img {width:auto;height:30px;display:block;object-fit:contain}
+#boot picture,#boot img {display:block}
+.about-logo {height:84px;margin:4px auto 24px;background:center / contain no-repeat url('brand/wordmark.png')}
+.command.experimental {position:relative;min-width:73px}
+.command.experimental svg {align-self:center;transform:translateX(-16px)}
+.command.experimental::after {content:'实验性';position:absolute;top:calc(50% - 21px);left:calc(50% - 1px);padding:2px 4px;line-height:14px;font-size:10px;color:#804900;background:#fff1d6;border-radius:4px}
+.pms-stage .pms-hint {inset:0;max-width:none;transform:none;border:0;border-radius:0;display:flex;align-items:center;justify-content:center;padding:19cqh 0 0;font-size:min(3.3cqw,6cqh);color:#b5c6e3;background:#141e34 url('brand/lockup-dark.png') center 39% / min(29cqw,50cqh) auto no-repeat}
+.thumbgrid .empty {min-height:145px}
+.empty::before,.cover-tile:has(span)::before {content:'';flex:none;width:46px;height:40px;background:center / contain no-repeat url('icon.png')}
+.cover-tile:has(span)::before {width:88px;height:76px}
+.cover-tile:has(span) svg {display:none}
+@media (prefers-color-scheme:dark) {
+  .about-logo {background-image:url('brand/wordmark-dark.png')}
+  .command.experimental::after {background:#46341f;color:#ffd392}
+}
+@media (max-height:780px) { .brand img {height:27px} }

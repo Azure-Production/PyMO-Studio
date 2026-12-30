@@ -1,0 +1,275 @@
+/* Keep the supplied photographs intact. The logos adapt to Windows at render time. */
+#boot {
+  background: #fff;
+  gap: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.splash {
+  position: relative;
+  container-type: inline-size;
+  width: min(100vw, 150vh);
+  aspect-ratio: 2048/1365;
+  flex: none;
+  color: #173f7c;
+  isolation: isolate;
+}
+.splash-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#boot .night-product,
+.night-studio {
+  display: none;
+}
+.splash-body {
+  position: absolute;
+  left: 4.85%;
+  top: 48%;
+  width: 43%;
+  font:
+    500 max(11px, 1.19cqw) / 1.75 'Segoe UI',
+    'Microsoft YaHei UI',
+    sans-serif;
+}
+.splash-sources {
+  margin-top: 1cqw;
+  color: #587092;
+  font-size: 0.94em;
+}
+.loading-line {
+  display: flex;
+  align-items: center;
+  gap: 0.84cqw;
+  color: #235eb9;
+  margin-bottom: 1.8cqw;
+  font-weight: 600;
+  font-size: 1.18em;
+}
+.loading-line i {
+  width: 1.56cqw;
+  height: 1.56cqw;
+  border-radius: 50%;
+  border: 2px solid #4682dc45;
+  border-right-color: currentColor;
+  animation: studio-wait 0.85s linear infinite;
+}
+@keyframes studio-wait {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-line i {
+    animation: none;
+  }
+}
+#boot.preview {
+  cursor: pointer;
+}
+#boot.preview .loading-line i {
+  display: none;
+}
+#boot.failed {
+  gap: 15px;
+  padding: 20px;
+  color: var(--ink);
+  background: var(--base);
+}
+#boot.failed span { overflow-wrap: anywhere; }
+.azure-word {
+  background: center / 123% auto no-repeat url('brand/azure.png');
+  width: 198px;
+  aspect-ratio: 5.2;
+}
+.studio-id {
+  border-top: 1px solid var(--rule);
+  margin: 0 0 18px;
+  padding-top: 16px;
+  user-select: text;
+}
+.studio-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+.studio-heading .azure-word {
+  width: 184px;
+  flex: none;
+  margin-left: -5px;
+}
+.studio-heading strong {
+  font-size: 14px;
+}
+.studio-heading .small {
+  margin-top: 3px;
+}
+.studio-id .studio-rights {
+  line-height: 1.8;
+  font-size: 13px;
+}
+.studio-official,
+.studio-founder-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+.studio-official {
+  margin: 0 0 12px;
+}
+.studio-founder {
+  clear: both;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 14px;
+  margin-bottom: 13px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--base);
+}
+.studio-founder-avatar {
+  display: block;
+  flex: none;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+}
+.studio-founder-info strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 15px;
+}
+.studio-founder-links {
+  margin-top: 3px;
+}
+.studio-official button,
+.studio-founder-links button {
+  padding: 4px 3px;
+}
+.studio-upstream-title {
+  font-size: 13px;
+  margin: 13px 0 3px;
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+}
+.azure-seal {
+  width: 97px;
+  height: 97px;
+  margin-left: auto;
+  float: right;
+  background: center / 116% no-repeat url('brand/azure-seal.jpg');
+  filter: contrast(1.06);
+  mix-blend-mode: multiply;
+}
+.studio-sources {
+  display: grid;
+  grid-template-columns: max-content auto;
+  column-gap: 15px;
+  row-gap: 6px;
+  align-items: center;
+  margin: 0 0 2px;
+}
+.studio-sources button,
+.cpymo-link {
+  justify-content: flex-start;
+  color: var(--blue);
+  gap: 5px;
+  font-size: 13px;
+}
+.studio-sources button:hover,
+.cpymo-link:hover {
+  background: none;
+  text-decoration: underline;
+}
+.studio-sources svg,
+.cpymo-link svg {
+  height: 13px;
+  width: 13px;
+}
+.tools-note {
+  margin: 12px 0 18px;
+  line-height: 1.75;
+  color: var(--muted);
+  white-space: pre-line;
+}
+.tools-detail {
+  margin: 12px 0 0;
+  overflow-wrap: anywhere;
+}
+.tools-detail summary {
+  cursor: pointer;
+  color: var(--blue);
+}
+.tools-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 15px 0;
+}
+.tools-toggle input {
+  margin: 0;
+}
+@media (max-width: 1100px) {
+  #ribbon:has([data-action='yukimi']) .group {
+    padding-inline: 3px;
+  }
+  #ribbon:has([data-action='yukimi']) .group > div {
+    gap: 1px;
+  }
+  #ribbon:has([data-action='yukimi']) .command {
+    padding-inline: 3px;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  #boot {
+    background: #101b30;
+  }
+  .splash {
+    background: #101b30;
+    color: #dae7ff;
+  }
+  .splash .splash-photo {
+    mask-image:
+      linear-gradient(90deg, transparent 40%, black 57%),
+      radial-gradient(ellipse 40% 72% at 78% 81%, black 30%, #000e 57%, transparent 100%),
+      linear-gradient(270deg, transparent 0%, black 10%);
+    mask-composite: intersect;
+    filter: brightness(0.82) saturate(0.85);
+  }
+  #boot .night-product {
+    display: block;
+    position: absolute;
+    width: 33%;
+    left: 4.85%;
+    top: 24.6%;
+  }
+  .night-studio {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 1.2cqw;
+    bottom: 4.4%;
+    left: 4.45%;
+    font-size: 1.38cqw;
+    color: white;
+  }
+  .night-studio .azure-word {
+    width: 25cqw;
+  }
+  .azure-word {
+    filter: brightness(0) invert(1);
+  }
+  .azure-seal {
+    filter: grayscale(1) invert(1) contrast(2.6);
+    mix-blend-mode: screen;
+  }
+  .loading-line {
+    color: #99c5ff;
+  }
+  .splash-sources {
+    color: #9fb4d5;
+  }
+}

@@ -1,0 +1,7 @@
+#title {{TITLE}} · 分支汇合
+#bg canvas,BG_ALPHA,500
+#say 两条路线都到达了 ENDING，然后切换到 epilogue 脚本。
+#chara 0,guide,50,1,300
+#say 向导,回到编辑器，换一个选项再试试吧。
+#chara_cls a,350
+#say 想从头写自己的故事，可以新建工程并选择「空白剧本」。

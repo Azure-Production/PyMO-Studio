@@ -1,0 +1,22 @@
+PyMO Studio © 2026 Azure Production By KonataLover
+项目创始开发者：蓝色柳丁（Konatalover） · Azure Production
+https://pymostudio.pages.dev/
+https://github.com/Azure-Production/PyMO-Studio
+
+PyMO © 2011 chen_xin_ming
+https://github.com/pymo/pymo
+原版引擎与脚本格式。原仓库 MIT 许可及其版权原文见 PYMO-LICENSE.txt。
+
+CPyMO © 2020 Seng-Jik 许兴逸 · 基于 PyMO 的 C 语言重构版
+https://github.com/Strrationalism/CPyMO
+平台转换使用独立的 cpymo-tool 1.1.9。配套源码、构建说明、AGPL v3 许可及 libpymo.ykm 在 resources/tools 中。
+
+参考工程与工具
+CPyMO-YukimiScript-Template · 参考默认工程结构与编译参数
+https://github.com/Strrationalism/CPyMO-YukimiScript-Template
+CPyMO-GUITool · 参考平台转换、精简、相册缓存和外部试玩操作
+https://github.com/PyMO-Ecosphere/CPyMO-GUITool
+YukimiScript © 2021 Strrationalism · 内置独立编译器 ykmc 0.8.3（MIT）
+https://github.com/Strrationalism/YukimiScript
+
+工作台和各组件分别适用其许可。游戏、示例内容及标识的权利归各自权利人所有。

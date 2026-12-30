@@ -1,0 +1,63 @@
+.pms-stage .pms-choices {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  pointer-events: none;
+  font-weight: 400;
+  line-height: 1;
+}
+.pms-stage .pms-choices img {
+  position: absolute;
+  mask-mode: luminance;
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+.pms-stage .pms-choices .pms-choice,
+.pms-stage .pms-choices .pms-choice:is(:hover, :focus-visible) {
+  position: absolute;
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  width: 0;
+  height: 0;
+  min-height: 0;
+  background: none;
+  color: inherit;
+  text-shadow: inherit;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  white-space: pre;
+  font: inherit;
+  pointer-events: auto;
+  transition: none;
+}
+.pms-stage .pms-menu-label {
+  flex: none;
+  pointer-events: none;
+}
+.pms-stage .pms-menu-option, .pms-stage .pms-menu-highlight {
+  position: absolute;
+  z-index: -2;
+  visibility: hidden;
+}
+.pms-stage .pms-menu-option[width], .pms-stage .pms-menu-highlight[width],
+.pms-stage .pms-menu-fallback { visibility: visible; }
+.pms-stage .pms-menu-highlight { z-index: -1; }
+.pms-stage .pms-menu-option.pms-menu-fallback { background: #071b30cc; }
+.pms-stage .pms-menu-highlight.pms-menu-fallback { background: #1495d6c9; }
+.pms-stage .pms-choices .pms-menu-sprite { overflow: hidden; }
+.pms-stage .pms-choices .pms-menu-sheet { left: 0; visibility: hidden; }
+.pms-stage .pms-active .pms-menu-sheet { left: -100%; }
+.pms-stage .pms-choices .pms-choice.pms-menu-missing { background: #502435; color: white; }
+.pms-stage .pms-choices .pms-choice.pms-menu-missing.pms-active { background: #14629c; }
+.pms-stage .pms-menu-hint { left: 0; top: 40px; }
+.pms-stage .pms-hint-first { animation: pms-hint-frame 1s steps(1) infinite; }
+.pms-stage .pms-hint-second { animation: pms-hint-frame 1s steps(1) -.5s infinite; }
+@keyframes pms-hint-frame { 0% { opacity: 1; } 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .pms-stage .pms-menu-hint { animation: none; }
+  .pms-stage .pms-hint-second { opacity: 0; }
+}

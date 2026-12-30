@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PyMO Studio 使用手册</title><style>body{margin:0;background:white;color:#233044;font:16px/1.85 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;word-wrap:break-word}
+.sheet{margin:24px auto;padding:0 6%;max-width:860px}
+h1,h2,h3{line-height:1.45;color:#182942;margin:22px 0 12px}
+h1{font-size:26px}h2{font-size:20px}h3{font-size:17px}
+p,ul,ol{margin:12px 0}li{margin:5px 0}ol,ul{padding-left:27px}
+a{color:#176c7f;text-decoration:none}a:hover,a:focus{text-decoration:underline}
+code,pre{font:15px/1.7 Consolas,"Microsoft YaHei",monospace;word-break:break-all}
+code{background:#eaf4f6;color:#105a63;padding:1px 4px;border-radius:4px}
+pre{padding:15px 18px;border-left:4px solid #40a7a4;background:#f0f6f9;color:#183b53;white-space:pre-wrap;overflow:auto}
+.crumb{font-size:14px;color:#536778}.next{margin:28px 0;padding:16px 0;border-top:1px solid #d7e1e8}
+.quick a{display:inline-block;padding:6px 12px;margin:3px 7px 3px 0;background:#e5f5f3;border-radius:6px;font-size:15px}
+/* Web */
+*{box-sizing:border-box}nav{position:fixed;inset:0 auto 0 0;width:300px;padding:20px 25px;background:#f6f9fb;border-right:1px solid #dbe6eb;overflow:auto}
+.brand{display:block;width:183px;line-height:0;margin-bottom:18px;padding:7px 8px;background:white;border-radius:6px}
+nav label,nav h2,.crumb{font-size:13px;color:#617487;font-weight:600}nav h2{margin:27px 0 10px;border-bottom:1px solid #dbe6eb;padding-bottom:7px}
+nav input{font:inherit;font-size:14px;border:1px solid #c1d2d8;border-radius:6px;padding:7px 11px;display:block;width:100%;margin-top:4px}
+nav input:focus{outline:2px solid #40a7a4}#status{font-size:13px;color:#176c7f}
+nav h3{margin-top:17px;font-size:15px}.chapter a:not([hidden]){display:block;font-size:14px;line-height:1.6;padding:4px 0}
+main{margin-left:300px;padding:36px clamp(30px,6vw,110px) 90px;max-width:1120px}
+.intro h1{font-size:34px;margin-top:10px}article h1{border-top:1px solid #dbe6eb;margin-top:44px;padding-top:32px}
+section{scroll-margin-top:20px}section:target h2{color:#176c7f}section h2{margin-top:29px}
+.top{position:fixed;bottom:12px;right:12px;font-size:14px;background:white;border:1px solid #dbe6eb;border-radius:16px;padding:4px 12px}
+@media(max-width:760px){nav{position:relative;width:100%;max-height:42vh;border-bottom:1px solid #dbe6eb}main{margin-left:0;padding:24px 20px 70px}.brand{display:none}}
+@media print{nav,.top,.quick{display:none}main{margin:0;padding:0}article{break-before:page}h1,h2{break-after:avoid}pre,li{break-inside:avoid}body{font-size:11pt}}
+</style></head><body>
+<nav><a class="brand" href="#home"><img width="167" alt="PyMO Studio" src="data:image/png;base64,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loGm0JQGi0nejVjor4s7bzSaJZp8z2EQKCei5uKzxJWNufaerCk/EmSwV7juco8W6fGpX/NweJk6d4K+9PnVY59/fuXK50cvXTry6cUfHKdOHz22oWDkGFD+4OjRq7cINIXYXkulDq53TKHmriqLjdGaz05040zKcqV5PfZKEGVbVX53HfvjQRaCdhrXfHAtnNcC7e9V2aUle987evno0cuXjn64f/+ZM6Oj5yCKPnKsYMMLb189dvTo0RdeuFWZISyqMOvO48av+gadxKzW1bq3XGBfbqwfKLLqdDprrr2lGrdF/3iQwd517ysStIg7f3VzqN1/G/bEsZOfX75y9It9Tz/9zRfb/7r9wPpT6z87dKzg0tUXgPKR0dGrt6SBBvoNck1i3NdVX2vUM8rY3G73lotEhBrzzhdZdRqdMbff6co/8vs4vFJY6+Ac2msHr++svTcqHT9+8uiZp795+pt9H46Ojo7GOw4cOvrCFaC8ffTTr77cvrnkF14uzPZPG25BVNajuKZatYYxaOW/gRuoCregis+/abPodLKigay4CT+qXgjsGa6b+Zpxszvomwr4SvYcKxgpOPrFvv3fzx0d/fTTc6OfXbx45NChF04e//TLLz/96q/37y1ZexNLZ32wWqPNvGigymqx2XR6e57HdQoo1GOzWCymtkX1kI9QNx0oX8ce4xpo/GA6xRdt5mdZvI97To0O8HBracnmQwXo0pnvv9i//+Lop59+OvrX0dEvLx759Msvv/zq068+nZZbsvLniT5fSdVnoxBrN9pMOp3abNKI7FmsR/BMoeY3F6yw91QnwBVibhVlsHdXhjnnvD2deixK52+EpeqAMY4uDQBzf2LJI3MPPP7ON998s//il1999dVXX1788NMvv/zrp/DDuXZDSejKW6EceAGL1WRS67Tm/Hp8zRh3o1BOB75drZer+P6o9upa6HkhPuhtEsrJ1n3y0OXToaGhoQHO2XEpT9kL6RX3f3jmi/37v9h+EduH28+9c/GdDy++s33u1SUloSsP3wKHxu0zLUXmyqKhszncNQe82S2RZTebiN5InR8a5udOhZ8Odw+tAwICQkP5eXC/AA40/A7Ddvo13ldAQAA3TePHfVsLHf+boduf7/rnvhiW3F4iXflz75eS/ueNQo05uLA5dv6P/P3WUwabiB5LWjmftKNHwLR3hLu5fsGJC96Ge+x8CP7L/Yn8PYD/s2Afa/1KSsLC4H/O8KOSkpKw1JWp23y6Td3NGOH74wdsN/w+UMK9h9Nv//9qd2971ftazB/pI97KQc43+3/YsPGiK2Y+rwAAAABJRU5ErkJggg=="></a><label for="search">搜索手册</label><input id="search" type="search" placeholder="试试：标签、#say、存档"><p id="status" role="status"></p><h2>制作教程与常见问题</h2><div class="chapter"><h3>从新工程到第一句</h3><a href="#topic1">安装和打开工程</a><a href="#topic2">桌面与文件资源管理器</a><a href="#topic3">跟着新手向导操作</a><a href="#topic4">创建并试玩第一章</a><a href="#topic5">用按钮写对白和旁白</a><a href="#topic6">认识编辑区</a><a href="#topic7">文字拖选与右键菜单</a><a href="#topic8">内置示例与汉化署名</a></div><div class="chapter"><h3>标签、跳转和选择分支</h3><a href="#topic9">标签、两条路线与汇合</a><a href="#topic10">修改标签及其引用</a><a href="#topic11">变量和跨章</a></div><div class="chapter"><h3>素材、演出与游戏信息</h3><a href="#topic12">导入图片和音视频</a><a href="#topic13">使用 FFmpeg 压缩素材</a><a href="#topic14">角色、选项与预览坐标</a><a href="#topic15">标题、封面和排版</a><a href="#topic16">字体、字号和颜色</a></div><div class="chapter"><h3>检查、试玩和发布</h3><a href="#topic17">检查与定位问题</a><a href="#topic18">编辑预览与实际试玩</a><a href="#topic19">发布流程和输出类型</a><a href="#topic20">从 PyMO 转为 CPyMO 工程</a><a href="#topic21">打开和编译 YukimiScript 模板</a><a href="#topic22">实时预览与编译检查</a><a href="#topic23">CPyMO 平台转换和试玩</a><a href="#topic24">工作室与项目来源</a></div><div class="chapter"><h3>实验性转译与自动导入</h3><a href="#topic25">选择单脚本转译或整部导入</a><a href="#topic26">支持的来源</a><a href="#topic27">转译方式和断点</a></div><div class="chapter"><h3>常见问题与恢复</h3><a href="#topic28">为什么看不到刚写的文字？</a><a href="#topic29">分支跳错位置，或改名后提示找不到标签？</a><a href="#topic30">Windows 帮助页空白或打不开怎么办？</a><a href="#topic31">为什么背景或声音没有出现？</a><a href="#topic32">为什么不能改名、删除或打包素材？</a><a href="#topic33">为什么工程只读，或提示磁盘已修改？</a><a href="#topic34">怎样找回未保存的改动和旧版剧本？</a><a href="#topic35">为什么旧存档无法读取？</a><a href="#topic36">怎么收集故障线索？</a></div><div class="chapter"><h3>与 AI Agent 协作</h3><a href="#topic37">连接 AI Agent</a><a href="#topic38">用 Agent 编辑 CPyMO</a><a href="#topic39">把工程交给 Agent 修改</a><a href="#topic40">从 PowerShell 检查和模拟</a></div><h2>PyMO 语法参考</h2><div class="chapter"><h3>语法速查</h3><a href="#topic41">一行一条指令</a><a href="#topic42">工程结构与 gameconfig.txt</a></div><div class="chapter"><h3>对白、标题与屏幕文字</h3><a href="#topic43">#say 旁白和对白</a><a href="#topic44">#title 和 #title_dsp 章节标题</a><a href="#topic45">#textbox 对话框外观</a><a href="#topic46">#text 和 #text_off 叠字</a><a href="#topic47">#date 日期</a></div><div class="chapter"><h3>剧情流程与变量</h3><a href="#topic48">#label、#goto、#if 跳转</a><a href="#topic49">#change、#call 和 #ret 跨剧本</a><a href="#topic50">#set、#add、#sub 赋值与加减</a><a href="#topic51">#rand 随机数</a></div><div class="chapter"><h3>分支与菜单</h3><a href="#topic52">#sel 固定文字菜单</a><a href="#topic53">#select_text 自定文字菜单</a><a href="#topic54">#select_var 按条件显示文字选项</a><a href="#topic55">#select_img 图集菜单</a><a href="#topic56">#select_imgs 单独按钮图</a></div><div class="chapter"><h3>背景、立绘与特效</h3><a href="#topic57">#bg 和 #scroll 背景</a><a href="#topic58">#chara 与 #chara_y 显示角色</a><a href="#topic59">#chara_pos、#chara_scroll、#chara_cls 移动和清除</a><a href="#topic60">#chara_quake、#chara_up、#chara_down、#chara_anime 角色动作</a><a href="#topic61">#fade_out、#fade_in、#flash、#quake 画面效果</a><a href="#topic62">#anime_on 和 #anime_off 帧动画</a></div><div class="chapter"><h3>音视频、等待和系统菜单</h3><a href="#topic63">#bgm、#bgm_stop、#se、#se_stop、#wait_se、#vo</a><a href="#topic64">#movie、#wait、#waitkey</a><a href="#topic65">#load 和 #config</a><a href="#topic66">#album 和 #music 鉴赏菜单</a></div><h2>CPyMO 语法参考 · YukimiScript</h2><div class="chapter"><h3>CPyMO 语法参考 · YukimiScript</h3><a href="#topic67">场景与对白：从 start.ykm 开始</a><a href="#topic68">跳转、变量与选项</a><a href="#topic69">背景、立绘、坐标与颜色</a><a href="#topic70">音乐、语音、视频与等待</a><a href="#topic71">如何查错与核对编译结果</a></div></nav><main id="home"><div class="intro"><div class="crumb">PyMO Studio　/　Windows 10 · 11</div><h1>使用手册</h1><p>从空白剧本写出第一段对白，加入选项，再把故事发布给玩家。也可以直接查阅指令写法与常见问题。</p><div class="quick"><a href="#topic4">写出第一句</a><a href="#topic9">制作选择分支</a><a href="#topic28">查找常见问题</a><a href="#topic41">PyMO 语法</a><a href="#topic67">CPyMO 语法</a><a href="#topic20">工程转换</a></div></div><article><h1>从新工程到第一句</h1><section id="topic1"><h2>安装和打开工程</h2><p>PyMO Studio 是 Windows 10 / 11 x64 的 PyMO 视觉小说工作台。运行 Setup 后可选择安装位置、桌面和开始菜单快捷方式。检测到旧版时，点「立即升级」可更新到原目录。安装完成后点「启动工作台」。便携版先把 ZIP 完整解压到可写目录，再运行 <code>PyMO Studio.exe</code>。升级遇到程序占用时，先保存并关闭工作台，再在安装器上重试。</p>
+<p>已有工程用「文件 → 打开工程」（Ctrl+O），在目录选择器中选含 <code>gameconfig.txt</code> 的文件夹。工程 ZIP 要先解压；外层目录如果只有一个直接子工程，也可以打开。「最近工程」可重新打开之前编辑过的目录。工作台会显示当前是 PyMO 工程还是 CPyMO（YukimiScript）工程。</p>
+</section><section id="topic2"><h2>桌面与文件资源管理器</h2><p>安装或升级时勾选「添加资源管理器右键菜单与工程文件关联」。在桌面或文件夹空白处右击，选「新建 → PyMO 工程」或「新建 → CPyMO 工程」。命名后双击入口文件，Studio 在同一位置新建工程文件夹，重名自动编号。以后可双击同一个入口继续工作。</p>
+<p>工程入口的扩展名分别是 <code>.pymo</code> 和 <code>.cpymo</code>。剧本与素材保存在旁边的文件夹里，移动时请连同该文件夹一起移动。已有工程也可直接右击文件或文件夹，选「用 PyMO Studio 打开」。在工程内选择 .txt 或 .ykm 可打开对应剧本。Windows 11 如未看到该命令，请先选「显示更多选项」。便携版不自动注册菜单。</p>
+</section><section id="topic3"><h2>跟着新手向导操作</h2><p>首次打开工作台时，点「开始向导」。按箭头点击高亮位置，依次打开剧本、查看分镜、选择一句对白、返回脚本、试排字体、检查工程和试玩。也可以用「上一步」「下一步」或左右方向键。字体试排后点「返回向导」继续，试排内容不会写入工程。最后一步点「试玩」从头运行，按 Esc 返回编辑器；只想结束向导就点「完成」。</p>
+<p>点击「跳过向导」或按 Esc 可以随时退出。完成或跳过后不会自动弹出，可在「帮助 → 新手向导」再看一次。如启动时有待恢复的内容，请先处理恢复提示。</p>
+</section><section id="topic4"><h2>创建并试玩第一章</h2><ol start="1"><li>点「文件 → 新建工程」（Ctrl+N），选 PyMO 工程，游戏名称填「我的第一部故事」，选择空白剧本，保留 1280 × 720 画布。</li>
+<li>点击「选择位置并创建」，选一个可写的父文件夹；工作台会创建独立子目录。同名目录会自动编号。</li>
+<li>在左侧「工程资源」打开剧本 <code>start.txt</code>。在中间选「脚本」，将编辑区内容改成下面三行。</li>
+</ol>
+<pre>#title 第一章
+#say 这是我的第一行文字。
+#say 小夏,你好！故事从这里开始。</pre>
+<ol start="4"><li>按 Ctrl+S 保存，按 F7 检查。下方「问题」会列出错误和警告，点击即可定位。</li>
+<li>按 F5 从头试玩。第一句是旁白；单击场景、按空格或回车推进；第二句会显示说话人「小夏」。Esc 退出试玩。</li>
+</ol>
+</section><section id="topic5"><h2>用按钮写对白和旁白</h2><p>「插入」功能区把对白、旁白放在左边的「文字」组。背景、立绘和效果在「画面」组；声音与视频、选项分支和跳转也有各自的分组。</p>
+<p>把光标放在插入位置的上一行。点「开始」里的「对白」或「旁白」，填入正文后点「插入到当前行后」。正文用全角逗号 <code>，</code>，说话人与正文之间用半角逗号 <code>,</code>。同一条对白内用 <code>\r</code> 换行，用 <code>\n</code> 在普通打字速度下先停顿再换行。每一条新对白仍要以 <code>#say</code> 开头。直接输入普通文字不会显示，<code>#sel</code> 后紧接的选项行是例外。</p>
+</section><section id="topic6"><h2>认识编辑区</h2><p>左侧是工程资源；中间是「脚本」与「分镜」；右侧「场景预览」展示当前行画面，下面有「指令属性」「场景图层」「变量」。选中对白，在「指令属性」修改正文再点「应用」，脚本便会更新，按 Ctrl+S 写入磁盘。</p>
+<p>Ctrl+F 查找，Alt+G 跳到行。输入 <code>#</code> 或按 Ctrl+Space 打开补全；按 F1 打开「指令参考」，可以查找指令并插入示例。Shift+F1 或「帮助 → 使用手册」打开 Windows 帮助；「帮助 → 网页版手册」在浏览器中打开离线全文，可搜索或打印。</p>
+</section><section id="topic7"><h2>文字拖选与右键菜单</h2><p>右击脚本区、对白或旁白的正文、说话人输入框，选「字体编辑」即可用当前文字试排。如果选了一段文字，试排优先使用选区。字体、字号和颜色应用于整个游戏工程。</p>
+<p>在脚本、输入框、说明文字或汉化名单上按住鼠标左键拖动，松开后右击选区即可复制。编辑框和脚本区还可以剪切、粘贴、删除、撤销、重做或全选。只读工程可复制文本，不能修改剧本。</p>
+<p>右击工程树中的脚本可预览、创建副本、重命名或设为入口；右击素材可预览、复制相对路径或选择「交叉引用与管理」。分镜、标签、剧情地图、图层、变量、问题和输出也有各自的菜单。也可把焦点移到目标后按 Shift+F10 或菜单键，方向键选择，Enter 执行，Esc 关闭。试玩时右击画面仍可回看剧情。</p>
+</section><section id="topic8"><h2>内置示例与汉化署名</h2><p>在「文件 → 新建工程」中选择《Eden樂園》即可创建独立副本。点「汉化成员」或「帮助 → 关于软件」可查看程序、翻译、校对、特别鸣谢和发布来源。工程中按 Ctrl+I 打开「游戏信息」，或在试玩时点「设置」展开汉化成员。</p>
+<p>示例的原作与简体中文汉化分别署名。完整制作信息保存在工程根目录的 CREDITS.txt 及入口脚本末尾。汉化补丁仅供日语学习交流，禁止商用，转载时请保留完整补丁与制作声明。</p>
+</section></article><article><h1>标签、跳转和选择分支</h1><section id="topic9"><h2>标签、两条路线与汇合</h2><p><code>#label</code> 给当前剧本的一个位置取名。<code>#goto</code> 跳到这个位置。标签区分大小写，同一脚本不能重复，推荐用字母、数字和下划线。标签不显示给玩家。将下面完整示例放入 <code>start.txt</code>，保存后用 F5 先走第一条路线，退出再测试第二条。</p>
+<pre>#title 第一次选择
+#say 小夏,我们往哪儿走？
+#sel 2
+去图书馆
+去花园
+#if FSEL=0,goto LIBRARY
+#goto GARDEN
+#label LIBRARY
+#say 我们在图书馆找到了一张地图。
+#goto MEET
+#label GARDEN
+#say 我们在花园看到了一张地图。
+#goto MEET
+#label MEET
+#say 小夏,那我们就照着地图走吧！</pre>
+<p><code>#sel 2</code> 后紧跟两行非空选项。首项令 <code>FSEL</code> 为 0，所以 <code>#if</code> 跳到 <code>LIBRARY</code>；第二项使判断不成立，接着执行 <code>#goto GARDEN</code>。两条路线最终都跳到 <code>MEET</code>。每次只应显示所选路线，再显示共用结尾；如果去过图书馆又走进花园，常见原因是漏写第一条路线末尾的跳转。</p>
+<p>在「插入 → 选项分支」可逐行填写选项并生成各路线与汇合标签。生成在当前行之后：先把光标放在开场对白上。选择「原版固定底图」插入 <code>#sel</code>；需要自定位置时可选「自定区域」插入 <code>#select_text</code>。添加、删除或重排选项后，重新核对每条 <code>FSEL</code> 判断。</p>
+</section><section id="topic10"><h2>修改标签及其引用</h2><ol start="1"><li>按 Ctrl+Shift+F 打开「交叉引用」，切到「标签」，查找 <code>LIBRARY</code>。按脚本名确认是哪一章的标签。双击定义或跳转结果，或按 Enter 跳到该行。</li>
+<li>把 <code>#label LIBRARY</code> 改成 <code>#label LIBRARY_DAY</code>。也可以选中定义行，在右侧「指令属性 → 标签名称」改名并点「应用」。</li>
+<li>将 <code>#if FSEL=0,goto LIBRARY</code> 改成 <code>#if FSEL=0,goto LIBRARY_DAY</code>。若另有 <code>#goto LIBRARY</code>，也逐一更改。标签改名不会自动重写引用。交叉引用可查看尚未保存的修改；改完后再搜索旧名。</li>
+<li>按 F7 检查，Ctrl+S 保存并用 F5 分别验证两条路线。</li>
+</ol>
+<p>标签只在所属剧本内可用。F2 改的是整个脚本文件名，同时更新入口、<code>#call</code> 和 <code>#change</code>，按 Ctrl+S 后写入磁盘。</p>
+</section><section id="topic11"><h2>变量和跨章</h2><p><code>#set POINTS,0</code> 初始化变量，<code>#add POINTS,1</code> 加一，<code>#sub POINTS,1</code> 减一，<code>#if POINTS&gt;=2,goto GOOD_END</code> 按条件跳转。先在路线分开前初始化所需的变量。以大写 S 开头的是全局变量；切换回入口会重置其他变量。</p>
+<p>在「剧本 → 新建脚本」创建 <code>chapter02</code>（不加扩展名），用 <code>#change chapter02</code> 从新章第一行继续。如果只是借用一段后要回到原处，用 <code>#call scene_recap</code>，在被调用剧本的返回路径写 <code>#ret</code>。直接读到被调用脚本末尾不会自动返回。更改默认启动章节可在「工程设置」选择入口脚本。</p>
+</section></article><article><h1>素材、演出与游戏信息</h1><section id="topic12"><h2>导入图片和音视频</h2><ol start="1"><li>从「素材 → 导入素材」选择分类，例如背景。点「选择文件」，可多选。工作台保留源文件；同名素材会跳过。若要照抄下例，请先导入一张名为 <code>park.png</code> 的背景图。</li>
+<li>左侧点击素材预览，或在素材库查看并「插入剧本」。先放背景指令，再放对白。</li>
+</ol>
+<pre>#bg park,BG_ALPHA,350
+#say 我推开了公园的大门。</pre>
+<ol start="3"><li>立绘放 <code>chara</code>，如 <code>xia.png</code>，用 <code>#chara 0,xia,50,1,300</code> 底部居中显示。换背景会清空立绘，因此把立绘放在背景指令之后。透明 PNG 可保留边缘；已有工程也能用同名 <code>_mask</code> 遮罩。</li>
+<li>音乐放 <code>bgm</code>，用 <code>#bgm theme,1</code> 循环，<code>#bgm_stop</code> 停止。音效放 <code>se</code>，用 <code>#se bell,0</code> 播一次。人声放 <code>voice</code>，把 <code>#vo line001</code> 放在对应对白上方。视频放 <code>video</code>，用 <code>#movie opening</code>。各示例名要换成实际资源名。</li>
+</ol>
+<p>指令只写资源名，不带文件夹或扩展名。背景导入时缩放至画布；立绘与系统图片保留原尺寸。声音按项目目标格式转换，视频导入为 MP4。变更工程尺寸或格式后，已有文件不会自动转换。背景滚动需要比画布大的图，可把原尺寸图放进背景目录并点「刷新素材」。</p>
+</section><section id="topic13"><h2>使用 FFmpeg 压缩素材</h2><p>打开工程后，选择「素材 → 压缩素材」，勾选图片、音频或视频，选择质量预设，再选择原工程之外的输出目录。内置 FFmpeg 会用当前编辑内容生成新的工程副本。只有编码后更小的素材才会替换副本中的对应文件，名称、扩展名和像素尺寸不变。</p>
+<p>PNG 和 FLAC 无损压缩；JPEG 背景、MP3、Ogg Vorbis 和 MP4 按预设压缩。WAV、其他不支持的格式以及 PAK 资源包保持原样。压缩结束后可查看节省的空间、跳过和失败的文件，再打开副本试玩或发布。</p>
+</section><section id="topic14"><h2>角色、选项与预览坐标</h2><p>坐标通常用百分比数值，不写百分号。普通立绘以底部中心为锚点，横坐标 50 是居中；有纵向坐标时用 <code>#chara_y</code>。选中角色指令，在预览内拖动可调整横坐标，或在「场景图层」「指令属性」修改精确值。「定位」显示画布像素、百分比和选项范围；放大后可切换「原始大小」。</p>
+<p><code>#sel</code> 按固定底图放置。没有提示图时，在「指令属性」点「改为自定区域」，可转为 <code>#select_text</code> 并保持选项顺序。开启「定位」并选择菜单指令，拖动文字菜单会移动整组，拖动图片按钮只移动一项。按钮图片左半为常态、右半为高亮，图集每个按钮占一行。</p>
+</section><section id="topic15"><h2>标题、封面和排版</h2><p>「开始 → 游戏信息」（Ctrl+I）可填标题和署名，选择、拖入或粘贴 PNG、JPG、WebP、BMP 封面。封面保留比例，最长边 256 像素，保存为根目录 <code>icon.png</code>；导出的 Windows 版游戏使用封面作为 EXE 图标。标题与署名用全角逗号。「应用」后还需保存，「保存全部」同时保存当前工程其他改动。脚本里的 <code>#title</code> 只设置章节标题。</p>
+<p>「文件 → 工程设置」可修改入口、画布、文字速度、对白边距和媒体格式，也可从「游戏文字」进入字体编辑。「应用设置」后保存。</p>
+</section><section id="topic16"><h2>字体、字号和颜色</h2><ol start="1"><li>点「插入 → 字体编辑」，或在剧本文字上右击选「字体编辑」。展开字体框浏览常用预设和 Windows 已安装字体，也可以直接输入中英文名称（如「微软雅黑」或 Microsoft YaHei）。用上下键和 Enter 选择，或直接点列表；安装新字体后可点刷新。本机字体只保存名称，缺少时用备用字体。</li>
+<li>要让工程携带字体，点「导入 TTF…」，选择有权随游戏分发的 TrueType 文件（最多 32 MB）。导入会切到「工程字体 / 默认」；已有的 system/default.ttf 在该选项下也会自动加载。点「移除工程字体」可在下次保存时移除这份文件。</li>
+<li>拖动滑杆或输入 6–96 的整数。对白和姓名都可在调色盘点选预设、打开拾色器，或输入十六进制色号，例如 #F8DDA0，也可用 #ABC 简写。姓名颜色可选「跟随对白」。试排区可换成项目实际使用的字句，检查中、日、英文是否显示齐全。</li>
+<li>点「应用字体」后，场景预览和 F5 试玩会使用新设置。按 Ctrl+S 保存；也可以用 Ctrl+Z 撤销这次应用。导出的 Windows 游戏保留这些设置和工程字体。</li>
+</ol>
+<p>PyMO 的通用设置是基准字号 fontsize 和对白色 textcolor。独立姓名色与 Windows 字体选择是 Studio 的扩展，其他播放器可能忽略。即使工程包含 TTF，也要用目标播放器实测。低分辨率及 S60 工程按原始像素计算字号与边距；高清 pygame 工程按 540 × 360 的参照尺寸换算。</p>
+</section></article><article><h1>检查、试玩和发布</h1><section id="topic17"><h2>检查与定位问题</h2><p>按 F7 看底部「问题」，点击记录跳到脚本行或工程设置，发布前应修复错误并核对警告。「剧本 → 剧情地图」可查看标签、分支和跨脚本跳转；点击节点定位，拖动平移，Ctrl+滚轮缩放。Ctrl+Shift+F 的交叉引用可查素材、标签、说话人。</p>
+</section><section id="topic18"><h2>编辑预览与实际试玩</h2><p>场景预览按当前剧本的文本顺序推算画面，不执行真实跳转或媒体事件。Shift+F5 可从当前行试玩，但前面的状态来自线性推算。验证分支、跨章、变量、声音或动画时，按 F5 从入口开始并实际走遍路线。</p>
+<p>单击、空格或回车推进；点击或方向键选择选项，1–9 选当前可见项目。S 存档、L 读档、H 回看、A 自动、F11 全屏。按住 Ctrl 临时快进，K 切换持续快进，遇到选项停下。Esc 先关闭快进或当前面板，再按可退出试玩。</p>
+</section><section id="topic19"><h2>发布流程和输出类型</h2><p>先填写游戏信息并保存，按 F7 修复错误，再从头试玩全部路线。点右上角「发布」选择输出类型及位置，建议用新目录。导出采用编辑器当前内容；确认后仍要保存原工程。用最终输出在目标设备重测对白、选项、音频、存读档和结尾。原工程的修改需要重新导出才会生效。</p>
+<ul><li><strong>Windows 游戏 · x64</strong>：生成自带播放器及依赖的目录。请将整个目录或其压缩包发给玩家，在这个目录中双击游戏 EXE。</li>
+<li><strong>可编辑工程</strong>：新建可编辑副本，展开 PAK。Ctrl+Shift+S 也可另存；当前窗口仍在原工程，编辑副本前请主动打开它。</li>
+<li><strong>PyMO 工程 ZIP</strong>：可编辑工程的压缩包，不含存档和历史。经典 ZIP 上限为 4 GiB，文件过多或过大时改选可编辑工程。</li>
+<li><strong>PyMO 1.2 资源包</strong>：将背景、立绘、音效和语音打成 PAK，其余文件按需保留散文件。打包前统一每一类的扩展名。</li>
+<li><strong>PyMO 1.2 安卓工程</strong>：背景需为 PNG。导出补齐缺失的 <code>LOGO1</code>、<code>LOGO2</code> 并打包安卓端所需资源。把整个目录放入已安装的 PyMO 安卓版游戏目录，确认根部有 <code>gameconfig.txt</code>，再从手机端打开。输出是工程目录，可以由对应引擎运行。</li>
+</ul>
+</section><section id="topic20"><h2>从 PyMO 转为 CPyMO 工程</h2><ol start="1"><li>打开 PyMO 工程，选「转译 → 转为 CPyMO 工程」，在原工程外选择输出位置。当前未保存的编辑也会进入副本。</li>
+<li>工作台按上游 pymo2ykm 的转换思路，将角色、台词、标签、选项和演出指令写入 src/*.ykm。每章都调用内置编译器，并核对台词和普通选项。原工程不变，同名结果会自动编号。</li>
+<li>查看结果和工具日志。相册等清单保留在 script 中。遇到不支持的指令、无法编译或台词核对不一致时，该章保留为 .txt，仍参与试玩和发布。全部章节都无法转换时不会创建空工程。请按提示核对文件及行号。</li>
+<li>点「在 Studio 中打开」，按 F5 分别走过每条路线。转换检查不能证明所有跳转、特殊效果和外部播放器表现都与原作一致。</li>
+</ol>
+</section><section id="topic21"><h2>打开和编译 YukimiScript 模板</h2><p>「文件 → 新建工程」可选 PyMO 或 CPyMO（YukimiScript）。PyMO 工程直接编辑 <code>script/*.txt</code>；CPyMO（YukimiScript）工程编辑 <code>src/*.ykm</code>。Studio 根据含有的源剧本识别格式。只有已编译的 .txt 时按 PyMO 格式打开，即使成品可在 CPyMO 运行。</p>
+<p>YukimiScript 工程按 F7 编译检查，F5 编译并试玩。需要保留可分发的成品时，可以用「转译 → 编译 YukimiScript」。内置 ykmc 0.8.3 和 libpymo.ykm 将 .ykm 编译为同名 PyMO 剧本，输出到源工程之外的独立目录。请让 startscript 指向实际存在的剧本，并避免 src 和 script 中的文件同名。编辑编译后的 .txt 不会改写 .ykm 源剧本。</p>
+<p>内置编译支持模板默认的剧本编译和标准游戏素材复制。使用自定义 .pipe、额外脚本库或特殊媒体处理时，请用原项目的构建方式生成游戏目录后再打开。</p>
+</section><section id="topic22"><h2>实时预览与编译检查</h2><p>在 CPyMO 工程里，修改 .ykm 并停顿片刻，右侧会自动编译当前缓冲区。把光标放在背景、立绘或对白行，查看该位置的画面和对应编译指令。只移动光标时可复用上一次结果。输入未完成的指令时，预览会提示错误并保留最近成功的画面；修复后自动更新。</p>
+<p>实时预览按脚本顺序推算当前场景。按 F7 检查所有源文件，按 F5 从入口验证跳转、分支与音效。F1 查看 CPyMO 语法，输入 @ 或在空行按 Ctrl+空格插入示例。「帮助 → CPyMO 上游源码」直达 Strrationalism/CPyMO。</p>
+</section><section id="topic23"><h2>CPyMO 平台转换和试玩</h2><p>请先打开 CPyMO 源工程。平台转换也可从「转译 → CPyMO Tool」进入。工具会先编译源文件，再处理资源。如果目前打开的是 PyMO 工程，请先选「转为 CPyMO 工程」并打开转换结果。</p>
+<p>「发布 → 平台转换」使用内置 cpymo-tool 1.1.9。选择 PyMO（PC / Android）、S60v3、S60v5、3DS、PSP 或 Wii，按需勾选 PAK。转换会按目标尺寸和画面比例调整素材，生成游戏数据目录，需要目标平台的播放器。请复查坐标、转场、音视频与分支。原生工具对文件名有限制：建议剧本与素材名使用简短英文字母、数字和下划线，中文标题、路径和对白可以保留。</p>
+<ul><li><strong>精简工程</strong>：只保留从入口可追踪到的资源。包含单行条件指令的引用。动态加载的文件请手动核对。</li>
+<li><strong>Nintendo 3DS</strong>：3DS 版 CPyMO 默认使用思源黑体，不读取游戏内的 TTF。转换副本不会保留工程自定义字体，原工程不受影响。设备端另行安装的 bcfnt 字体由 CPyMO 管理，不由 Studio 导出。</li>
+<li><strong>生成相册缓存副本</strong>：根据 #album 和对应的剧本清单重建缓存。原工程的旧缓存不变。</li>
+<li><strong>CPyMO 试玩</strong>：在「发布」选项卡选择本机的 cpymo.exe，再选择试玩副本保存位置。外部播放器由用户另备。F5 仍使用 Studio 内置预览。</li>
+</ul>
+<p>转换和试玩包含编辑器当前的未保存内容。结果另存为副本；在完成窗口可查看转换日志。工具说明、许可和 cpymo-tool 对应源码在安装目录 resources/tools 中。</p>
+</section><section id="topic24"><h2>工作室与项目来源</h2><p>PyMO © 2011 chen_xin_ming</p>
+<p>CPyMO © 2020 Seng-Jik 许兴逸 · 基于 PyMO 的 C 语言重构版</p>
+<p>PyMO Studio © 2026 Azure Production By KonataLover</p>
+<p>项目创始开发者：蓝色柳丁（Konatalover） · Azure Production。「帮助 → 关于软件」中可访问官网、项目 GitHub、开发者主页和上游项目，或查看开源许可与启动页。工程制作与转换流程参考 CPyMO-YukimiScript-Template、CPyMO-GUITool。</p>
+</section></article><article><h1>实验性转译与自动导入</h1><section id="topic25"><h2>选择单脚本转译或整部导入</h2><p>ONScripter、KRKR / KAG、Ren’Py 三种脚本转译及自动导入都处于开发中，不保证稳定性。请保留原工程与素材副本，核对报告后亲自试玩。普通「导入素材」只是往当前工程增加媒体。</p>
+<ul><li><strong>转一份脚本</strong>：在「转译」点对应格式，打开明文或粘贴文本。乱码时指定字码，再点「重新解码」。点击「转译为 PyMO」，在右侧检查、修改，查看「待处理」「素材清单」并按需迁移。填写新脚本名，按需选择设为入口脚本，点「导入工程」并保存。</li>
+<li><strong>导入目录或资源包</strong>：「转译 → 自动导入」建立一个独立工程。选择格式、编码、目标位置等选项，再选择来源。完成后定位完整报告，优先排查缺失资源、未解析指令和动态跳转。</li>
+</ul>
+</section><section id="topic26"><h2>支持的来源</h2><ul><li><strong>ONScripter</strong>：游戏文件夹、普通游戏 ZIP、<code>0.utf</code>、<code>0.txt</code> 或支持的 NSA、SAR、NS2 包。同一目录同扩展名的编号剧本可合并；识别到多语言章节表时可选语言。EXE 与 DAT 仅用于定位目录。</li>
+<li><strong>KRKR / KAG</strong>：目录、<code>first.ks</code>、支持的 <code>.ks.scn</code> 或 XP3 包。导入目录或 <code>data.xp3</code> 可扫描相邻补丁；自定义 TJS 和演出需人工复核。</li>
+<li><strong>Ren’Py</strong>：优先选择项目根目录或 <code>game</code> 文件夹，以便读取多份 <code>.rpy</code>，也可选明文 <code>.rpy</code> 或标准未加密 RPA 2 / 3。需要明文原脚本，不反编译 <code>.rpyc</code>。</li>
+</ul>
+</section><section id="topic27"><h2>转译方式和断点</h2><p>混合转译在读取静态内容后推演可判断的变量、宏或分支。静态解析只处理能直接识别的内容。复杂动画、动态路径、自定义界面及 Python/TJS 仍可能缺失或简化。F7 检查通过后仍需测试演出和全部分支。可选的 Ren’Py 实机记录会根据原引擎试玩生成的 <code>game/pymo-trace.jsonl</code> 补入值唯一的图片或音频；请按界面说明在可信来源的副本上操作。</p>
+<p>意外退出后可在「转译 → 自动导入」中继续，已解包文件可能复用，转译和媒体转换会重新执行。移动或修改原包可能使断点失效；主动取消会清理当前任务的暂存。</p>
+</section></article><article><h1>常见问题与恢复</h1><section id="topic28"><h2>为什么看不到刚写的文字？</h2><p>确认入口是你测试的脚本，文字行有小写 <code>#say</code>，命令与参数之间有半角空格。检查前面是否有等待、菜单或跳转挡住了该行。先按 F7，再从头试玩。若提示参数过多，检查对白正文是否误用半角逗号。</p>
+</section><section id="topic29"><h2>分支跳错位置，或改名后提示找不到标签？</h2><p>先检查 <code>#sel</code> 后的选项行数。<code>FSEL</code> 从 0 开始，第二项对应 1。用 Ctrl+Shift+F 搜索原标签，确认同一份剧本里的 <code>#label</code>、<code>#goto</code> 和 <code>#if</code> 使用完全相同的拼写和大小写。每条路线结束时用 <code>#goto</code> 跳到汇合处，避免顺序进入下一条路线。用 F5 从头分别走一次，再看错误是否消失。</p>
+</section><section id="topic30"><h2>Windows 帮助页空白或打不开怎么办？</h2><p>先用「帮助 → 网页版手册」打开相同内容，也可以从程序目录打开 <code>resources/help/index.html</code>。如果从 ZIP 运行，请先完整解压到本地目录。Windows 有时会限制网络位置或下载文件中的帮助内容；网页版不依赖 Windows 帮助组件，断网也可以阅读。</p>
+</section><section id="topic31"><h2>为什么背景或声音没有出现？</h2><p>核对资源名、分类、格式，并确保指令不带扩展名。换背景会清空立绘，需在后面再次显示。语音要放在对应对白前；快进会略过语音和单次音效。先单独预览素材，再从头试玩验证指令顺序。安卓提示「找不到文件」时，试用专用安卓输出并复制完整目录；确认背景是 PNG，检查目标引擎需要的启动图片、资源包及系统文件。</p>
+</section><section id="topic32"><h2>为什么不能改名、删除或打包素材？</h2><p>仍有引用时，先在交叉引用中找到并修改剧本，再保存。默认系统素材受保护；PAK 内素材需先另存散文件工程。PAK 名称应可用 GBK 表示且不超过 32 字节，推荐短英数字名。分类内文件的扩展名要与工程格式一致，不能出现同名散文件及包内文件。</p>
+</section><section id="topic33"><h2>为什么工程只读，或提示磁盘已修改？</h2><p>其他工作台进程占用同一工程时，关闭写入方后再重新载入。外部编辑器改过磁盘文件时，先将工作台中的内容从「发布 → 可编辑工程」另存副本，再对照合并。</p>
+</section><section id="topic34"><h2>怎样找回未保存的改动和旧版剧本？</h2><p>异常退出重开时可选「恢复」，检查再按 Ctrl+S；若磁盘也已修改，先选「发布 → 可编辑工程」另存。放弃快照会丢失相应草稿。「文件 → 历史版本」可选择当前剧本的保存前版本并「恢复到编辑器」，再次保存才会写入。历史在工程的 .pymo-history。</p>
+<p>在「开始 → 操作历史」可筛选结构操作、文本编辑和素材操作。Ctrl+Z 撤销，Ctrl+Y 或 Ctrl+Shift+Z 重做，最多保留最近 250 步。筛选只改变显示，撤销和重做仍按全局顺序。保存不会清空操作历史；切换或重新载入工程会清空。</p>
+</section><section id="topic35"><h2>为什么旧存档无法读取？</h2><p>试玩和已发布游戏各有独立存档。改变脚本行、移动 Windows 游戏目录或换玩家版本后，旧存档可能不再适用；可从头试玩并另存。发布前用最终版本确认新存档可以读取。</p>
+</section><section id="topic36"><h2>怎么收集故障线索？</h2><p>记下错误文字、操作、工程路径与相关脚本行，查看底部「问题」「输出」以及 <code>%APPDATA%\PyMO Studio\logs\app.log</code>。转译或自动导入时也请查看完整报告。可先在一个小工程中用同样的指令复现，便于区分脚本问题、资源问题和工具问题。</p>
+</section></article><article><h1>与 AI Agent 协作</h1><section id="topic37"><h2>连接 AI Agent</h2><ol start="1"><li>打开自己的游戏工程，保存编辑内容，选择「帮助 → AI Agent」。内置教程要先另存为可编辑的工程。</li>
+<li>第一次用默认只读配置。Codex、Claude Code、WorkBuddy 有专用接入，其余客户端选择「通用 / CLI」。MCP 在 Windows 本机通过标准输入和输出通信。</li>
+<li>「导出接入文件」把配置、说明和技能放在工作台的用户数据目录，不在工程里创建配置。也可以单独复制配置、程序路径、参数或 PowerShell 检查命令。</li>
+<li>在客户端将 MCP 服务绑定到同一个工程。调用 pymo_inspect 核对 root，再用 pymo_check 检查、pymo_simulate_branch 模拟选项。</li>
+</ol>
+<ul><li><strong>Codex</strong>：将面板中的 TOML 片段合并到用户配置，然后重新连接。</li>
+<li><strong>Claude Code</strong>：复制本地注册命令，在 PowerShell 运行；用 /mcp 检查服务是否已连接。</li>
+<li><strong>WorkBuddy</strong>：在本地任务中使用自定义 MCP 连接器。可复制 JSON，或分别填入程序路径和参数，每行一个参数。需要技能时，面板可定位 pymo-studio-skill.zip。</li>
+<li><strong>通用 / CLI</strong>：使用标准 MCP stdio；也可直接在 PowerShell 运行 pymo-agent.exe。移动工程或便携版后，须更新客户端中的路径。</li>
+</ul>
+</section><section id="topic38"><h2>用 Agent 编辑 CPyMO</h2><p>使用现有 Agent 配置打开 CPyMO 工程。先用 inspect 查看格式，再用 read 读取 src 下的 .ykm；script 参数填写不带扩展名的文件名。可让 Agent 用 reference 查语法、用 search_script 查找场景或角色，在 validate 中先看编译结果和差异。确认后按下一节提交。检查、模拟和导出会临时编译，不覆盖源文件和 script 下的辅助清单。</p>
+<p>例如：「读取 start 的第一幕，找出向导的台词。把第二句改为‘雪停了。’，先试改并列出差异，暂不写入。」</p>
+</section><section id="topic39"><h2>把工程交给 Agent 修改</h2><ol start="1"><li>勾选「允许修改和导出」，更新客户端配置并重新连接。点击「保存并交给 Agent」释放工作台写锁。</li>
+<li>让 Agent 读取目标脚本的 hash，说明修改原因，用 validate 试改。结果包含修改的文件、行段、统一 diff 和检查统计。确认内容后，用同一份参数、reviewId 和 dryRun=false 提交。</li>
+<li>候选工程只要还有一条引擎错误就会拒写。修改期间脚本、设置或素材清单变动，需要重新试改。提交成功后，可在「文件 → 历史版本」看原脚本，或用 pymo_diff 查审阅包。</li>
+<li>要撤销脚本改动，请用 pymo_revert 先试回退，再提交返回的 reviewId。回退同样通过引擎检查并另存审阅记录。完成后可在工作台重新载入工程。</li>
+</ol>
+<p>PROJECT_LOCKED 表示工作台或其他进程仍持有写锁。HASH_CONFLICT 或 REVIEW_CONFLICT 表示需要重新读取并试改。VALIDATION_ERROR 会附上被拒绝的差异与问题。去掉 MCP 参数中的 --write 并重新连接，可恢复只读。</p>
+</section><section id="topic40"><h2>从 PowerShell 检查和模拟</h2><p>以下示例用默认安装的位置。便携版请用软件目录里的 pymo-agent.exe。保持整个应用目录完整。JSON 输出为 UTF-8；使用旧版 PowerShell 时可先设置控制台编码。</p>
+<pre>$agent = Join-Path $env:LOCALAPPDATA 'Programs\PyMO Studio\pymo-agent.exe'
+$game = (Get-Location).Path
+&amp; $agent check --json --project $game
+&amp; $agent simulate --project $game --choices 0
+&amp; $agent simulate --project $game --choices 1
+&amp; $agent help</pre>
+<p>CLI 退出码 0 表示操作成功，1 表示参数或操作失败，2 表示检查或指定路线有错误，或候选写入未通过检查。选项序号从 0 开始。模拟只检查已执行的路线；未到结局时，请核对 status 是遇到未选择的菜单还是已达步数上限。</p>
+</section></article><article><h1>语法速查</h1><section id="topic41"><h2>一行一条指令</h2><p>PyMO 脚本放在 <code>script</code> 下，扩展名为 <code>.txt</code>。建议用 UTF-8 保存。指令从半角 <code>#</code> 起，用小写英文命令，后接一个半角空格，再写半角逗号分隔的参数。无参数的指令直接结束。空行、以 <code>;</code> 或 <code>//</code> 开头的独立注释行会被跳过。行尾不要跟注释，它会成为参数内容。<code>#sel</code> 后指定数量的行只当选项处理。</p>
+<p>下文以方括号表示可省略的整组参数，省略号表示可重复；实际脚本中不写方括号、省略号或百分号。示例中的素材、标签、脚本名需要在工程中存在；除完整教程外，各例用于演示单条指令的写法，可以按需要组合。</p>
+<ul><li><strong>资源名</strong>：写文件主名，例如 <code>park</code> 对应 <code>bg/park.png</code>。脚本名也不写路径和扩展名。</li>
+<li><strong>坐标</strong>：通常用百分比，50 为一半，100 为全长；以不同锚点计量时方向不同。叠字、菜单和立绘坐标可以用小数。</li>
+<li><strong>时间</strong>：通常用非负整数毫秒；1000 表示一秒。颜色用 <code>#RRGGBB</code> 六位十六进制，如 <code>#FFFFFF</code> 白色。</li>
+<li><strong>运行顺序</strong>：默认往下执行，选择、对白等会停下等待交互。避免让无停顿的跳转形成死循环。工作台连续执行超过 10000 条指令或调用层数超过 128 时会停止试玩。</li>
+</ul>
+</section><section id="topic42"><h2>工程结构与 gameconfig.txt</h2><p>配置文件位于工程根部。优先从「工程设置」和「游戏信息」修改；若手工调整，请关闭工程后备份配置，保留其余字段。每行写一个键及其值，用半角逗号分隔。以下是几组常用字段。</p>
+<ul><li><code>gametitle</code>：游戏标题，署名可接在字面量 <code>\n</code> 后。<code>engineversion,1.2</code>、<code>scripttype,pymo</code> 标识此处使用的工程与脚本类型。<code>startscript,start</code> 指定入口为 <code>script/start.txt</code>。</li>
+<li><code>imagesize,1280,720</code> 是宽、高。<code>fontsize,16</code> 是字号，<code>textcolor,#FFFFFF</code> 是文字颜色。<code>textspeed</code> 范围 0–5，其中 5 为即时显示。</li>
+<li><code>pymostudio_font</code> 和 <code>pymostudio_namecolor</code> 是 Studio 与其 Windows 播放器使用的扩展。可随工程保存 <code>system/default.ttf</code>；是否读取此字体取决于目标播放器。</li>
+<li><code>msglr,18,18</code> 是对白左右边距，<code>msgtb,8,6</code> 是上下边距，<code>nameboxorig,16,2</code> 是姓名框左侧位置与对白间距。可选 <code>msglineheight</code> 指工作台播放器中的对白行高，单位为像素。</li>
+<li><code>bgformat,.png</code>、<code>charaformat,.png</code>、<code>bgmformat,.ogg</code>、<code>seformat,.wav</code>、<code>voiceformat,.ogg</code> 指各自素材扩展名。系统界面图用 <code>system</code> 下的 PNG，视频放 <code>video</code>，默认 MP4。<code>bgmfade</code> 是工作台播放器切换音乐时的淡化毫秒数；其他引擎可能采用自己的行距与切换方式。</li>
+</ul>
+</section></article><article><h1>对白、标题与屏幕文字</h1><section id="topic43"><h2>#say 旁白和对白</h2><p><code>#say 正文</code> 为旁白，<code>#say 说话人,正文</code> 为对白。正文中出现半角逗号会被当作额外参数，请改成全角。<code>\r</code> 直接换行；<code>\n</code> 在普通速度下停顿、推进后再换行，文字速度为 5 时只换行。长对白会按对话框自动分页。</p>
+<pre>#say 灯光亮了起来。
+#say 小夏,看见了吗？\n就在那里。\r第三排的座位上。</pre>
+</section><section id="topic44"><h2>#title 和 #title_dsp 章节标题</h2><p><code>#title 标题文字</code> 为当前章节和存档设置标题。单独执行不会弹出标题；<code>#title_dsp</code> 会显示最近设置的标题并等待推进。</p>
+<pre>#title 第二章 幕间
+#title_dsp</pre>
+</section><section id="topic45"><h2>#textbox 对话框外观</h2><p><code>#textbox 对话框图名,姓名框图名</code> 从 <code>system</code> 读取两张 PNG。<code>#textbox message,name</code> 切换到常用的 <code>message.png</code> 和 <code>name.png</code>。文字边距和姓名框位置由工程配置控制。</p>
+</section><section id="topic46"><h2>#text 和 #text_off 叠字</h2><p><code>#text 文本或变量,X,Y,颜色,字号</code> 从左上坐标开始叠加，区域延伸到画布右下。长写法为 <code>#text 文本或变量,左,上,右,下,颜色,字号,即时显示</code>，最后一位 1 表示继续执行，0 会停下来等待推进。字号按画布宽度相对 320 缩放。变量已定义时显示其值；<code>#text_off</code> 清除所有叠字。</p>
+<pre>#set POINTS,3
+#text 当前积分,10,10,#FFFFFF,10
+#text POINTS,40,10,80,40,#FFDD66,10,1
+#waitkey
+#text_off</pre>
+</section><section id="topic47"><h2>#date 日期</h2><p><code>#date 系统背景图名,X,Y,颜色</code> 使用 <code>system</code> 的图片显示日期并等待推进。提前为 <code>FMONTH</code> 与 <code>FDATE</code> 设值，分别表示月、日。</p>
+<pre>#set FMONTH,6
+#set FDATE,18
+#date calendar,40,45,#FFFFFF</pre>
+</section></article><article><h1>剧情流程与变量</h1><section id="topic48"><h2>#label、#goto、#if 跳转</h2><p><code>#label 名称</code> 定义当前位置，<code>#goto 名称</code> 无条件前往本章标签。<code>#if 变量比较符右值,goto 名称</code> 只在条件为真时跳转，否则继续下一行。这里的 <code>goto</code> 前不写第二个 <code>#</code>。右值是非负整数或变量，不支持在判断里直接做加减。比较符为 <code>=</code>、<code>==</code>、<code>!</code>、<code>!=</code>、<code>&lt;&gt;</code>、<code>&lt;</code>、<code>&lt;=</code>、<code>&gt;</code>、<code>&gt;=</code>。其中 <code>!</code>、<code>!=</code> 与 <code>&lt;&gt;</code> 都表示不等。</p>
+<pre>#set POINTS,2
+#if POINTS&gt;=2,goto PASS
+#say 还差一点。
+#goto FINISH
+#label PASS
+#say 通过了！
+#label FINISH
+#say 下次再来吧。</pre>
+</section><section id="topic49"><h2>#change、#call 和 #ret 跨剧本</h2><p><code>#change chapter02</code> 从另一份脚本第一行执行；<code>#call recap</code> 记住返回位置，再从 <code>script/recap.txt</code> 开始。用 <code>#ret</code> 返回调用后的下一行；自然读到脚本结尾不会自动返回。调用栈为空时，工作台会跳过 <code>#ret</code>。切换或返回入口脚本时会重置非全局变量。跨章如要保留数值，注意返回位置是否为入口。</p>
+</section><section id="topic50"><h2>#set、#add、#sub 赋值与加减</h2><p><code>#set 变量,值</code> 赋值；<code>#add 变量,值</code>、<code>#sub 变量,值</code> 分别增加或减少。值为非负整数或另一个变量；负值可先置零再减。变量名不能是数字，推荐以英文字母开头并只含字母、数字、下划线。全局变量以大写 S 开头；<code>FSEL</code> 由菜单选择自动写入，每次选择会覆盖。要跨多次选择记住结果，可先用 <code>#set FIRST,FSEL</code> 保存副本。</p>
+<pre>#set N,0
+#sub N,3
+#set RESULT,N
+#add RESULT,5
+#text RESULT,40,35,#FFFFFF,14
+#waitkey</pre>
+<p>这段显示 2。请先初始化判断中使用的变量，尤其不要依赖未赋值变量在不同菜单条件下的默认值。</p>
+</section><section id="topic51"><h2>#rand 随机数</h2><p><code>#rand 变量,最小整数,最大整数</code> 在包含两端的区间取整数，例如 <code>#rand DICE,1,6</code>。最小值不能大于最大值。编辑预览用下界重建画面，实际随机结果请用 F5 查看。</p>
+</section></article><article><h1>分支与菜单</h1><section id="topic52"><h2>#sel 固定文字菜单</h2><p><code>#sel 数量[,提示图前缀]</code>，后面紧接等量非空选项文字，不能夹空行或以 <code>#</code> 开头。选择结果写入 <code>FSEL</code>，首项为 0。选项数量允许 1–4096；界面上的分支生成器一次支持 2–20 项；实际显示应考虑画布大小。</p>
+<pre>#sel 2
+打开
+离开
+#if FSEL=0,goto OPEN
+#say 我没有打开盒子。
+#goto END
+#label OPEN
+#say 盒子里有一张照片。
+#label END
+#say 我关上了门。</pre>
+<p>普通菜单用 <code>system/option.png</code> 及 <code>sel_highlight.png</code>。使用提示图前缀时，在 <code>system</code> 中准备前缀加 0 至 3 的四张 PNG。此时选项文字的第一个字符作为标记，不会显示为正文；<code>○</code> 对应前两张，其他标记对应后两张。不需要提示图时省略这个字段。</p>
+</section><section id="topic53"><h2>#select_text 自定文字菜单</h2><p><code>#select_text 数量,文字1,文字2,…,左,上,右,下,颜色,初始序号</code>。四个坐标是矩形的百分比边界，不是宽度和高度。初始序号从 0 开始，<code>-1</code> 表示不指定初始项；最后一个合法序号为数量减一。选择结果同样写入 <code>FSEL</code>。</p>
+<pre>#select_text 2,打开,离开,20,20,80,80,#FFFFFF,0</pre>
+</section><section id="topic54"><h2>#select_var 按条件显示文字选项</h2><p><code>#select_var 数量,文字1,条件1,文字2,条件2,…,左,上,右,下,颜色,初始序号</code>。条件用 1、0 或已赋值变量，为 0 时隐藏。即使有隐藏项，结果仍按原序号写入；至少保留一个可选项。下例只显示「返回」，选定后 <code>FSEL</code> 为 1。</p>
+<pre>#set HAS_KEY,0
+#select_var 2,开门,HAS_KEY,返回,1,20,20,80,80,#FFFFFF,0</pre>
+</section><section id="topic55"><h2>#select_img 图集菜单</h2><p><code>#select_img 数量,图集名,中心X,中心Y,条件,…,初始序号</code>。中心坐标与条件每项重复一组。准备 <code>system/buttons.png</code>，按按钮数量等高分行，每行左半常态、右半高亮。</p>
+<pre>#select_img 2,buttons,50,35,1,50,65,1,0</pre>
+</section><section id="topic56"><h2>#select_imgs 单独按钮图</h2><p><code>#select_imgs 数量,图名,中心X,中心Y,条件,…,初始序号</code>。每项一张图，同样左半常态、右半高亮。图片菜单的条件可用 0、1 或变量；若全部为假，工作台会让全部图片按钮可用。要隐藏整个菜单，应先用条件跳转跳过它。</p>
+<pre>#select_imgs 2,open_btn,50,35,1,back_btn,50,65,1,0</pre>
+</section></article><article><h1>背景、立绘与特效</h1><section id="topic57"><h2>#bg 和 #scroll 背景</h2><p><code>#bg 背景名[,转场,时长[,X偏移,Y偏移]]</code> 切换背景并清空立绘和叠字。转场可写 <code>BG_NOFADE</code> 直接切换、<code>BG_ALPHA</code> 渐变、<code>BG_FADE</code> 黑底过渡或系统遮罩名；自定义过渡在工作台中可能简化。时长可用毫秒或 <code>BG_VERYFAST</code>、<code>BG_NORMAL</code>、<code>BG_SLOW</code>。无偏移时默认居中。</p>
+<p><code>#scroll 背景名,起始X,起始Y,结束X,结束Y,毫秒</code> 使用原图宽高的百分比偏移，从图像左上角开始计。滚动区域应始终覆盖画布。以下示例需要一张比画布更宽的图片。</p>
+<pre>#bg panorama,BG_ALPHA,350
+#scroll panorama,0,0,20,0,1400
+#waitkey</pre>
+</section><section id="topic58"><h2>#chara 与 #chara_y 显示角色</h2><p><code>#chara 编号,立绘名,X,图层[,下一组四项…],毫秒</code>。一条指令可放多个人物，只有最后一个时长。底部中心定位，编号用于之后修改角色，同一编号再次出现会更新图像。较大图层排在前景；立绘名写 <code>NULL</code> 隐藏对应编号。</p>
+<p><code>#chara_y 锚点,编号,立绘名,X,Y,图层[,下一组五项…],毫秒</code>。锚点 0 左上、1 顶中、2 右上、3 中心、4 左下、5 底中、6 右下。右侧锚点的 X 从画布右边向左量；底部锚点的 Y 从画布底部向上量。锚点 5、X 为 50、Y 为 0 表示底部居中。</p>
+<pre>#chara 0,xia,30,1,1,dong,70,2,300
+#say 小夏,你也到了。
+#chara_y 5,0,xia,45,5,1,300
+#waitkey</pre>
+</section><section id="topic59"><h2>#chara_pos、#chara_scroll、#chara_cls 移动和清除</h2><p><code>#chara_pos 编号,X[,Y,锚点]</code> 直接移到新位置，省略 Y 与锚点时以底部中心定位。<code>#chara_scroll 锚点,编号,结束X,结束Y,毫秒</code> 让已存在的角色滑动；完整形式为 <code>#chara_scroll 锚点,编号,立绘名,起始X,起始Y,结束X,结束Y,初始透明度,图层,毫秒</code>，初始透明度用 0 表示不透明、255 表示完全透明。<code>#chara_cls 编号[,毫秒]</code> 清除指定角色；小写 <code>a</code> 清空全部角色和叠字。</p>
+<pre>#chara_scroll 5,0,xia,0,0,50,0,0,1,600
+#chara_pos 0,60
+#chara_scroll 5,0,40,0,500
+#chara_cls a,300</pre>
+</section><section id="topic60"><h2>#chara_quake、#chara_up、#chara_down、#chara_anime 角色动作</h2><p>前三种分别为震动、跳动、下沉，参数写一个或多个已显示的编号，如 <code>#chara_up 0,1</code>。<code>#chara_anime 编号,每帧毫秒,重复次数,偏移X,偏移Y[,下一组偏移…]</code> 可自定动作轨迹，重复次数是正整数。如 <code>#chara_anime 0,80,2,0,-8,0,0</code> 让角色 0 向上抬起再回到原位，重复两次。</p>
+</section><section id="topic61"><h2>#fade_out、#fade_in、#flash、#quake 画面效果</h2><p><code>#fade_out 颜色[,毫秒]</code> 渐变到纯色，默认 1000 毫秒。用 <code>#fade_in 毫秒</code> 恢复场景。<code>#flash 颜色[,毫秒]</code> 短暂闪现，<code>#quake</code> 震动整个画面。若切换背景后始终黑屏，检查有没有遗漏淡入。</p>
+<pre>#fade_out #000000,600
+#bg park,BG_NOFADE,0
+#fade_in 600
+#waitkey</pre>
+</section><section id="topic62"><h2>#anime_on 和 #anime_off 帧动画</h2><p><code>#anime_on 帧数,系统图名,X,Y,帧间隔毫秒,循环</code>。在 <code>system</code> 放一张从上到下等高排列的帧图；循环填 1 持续播放，0 播放一次。<code>#anime_off 图名</code> 关闭动画。工作台同时显示一组系统动画。</p>
+<pre>#anime_on 3,light,10,15,180,1
+#waitkey
+#anime_off light</pre>
+</section></article><article><h1>音视频、等待和系统菜单</h1><section id="topic63"><h2>#bgm、#bgm_stop、#se、#se_stop、#wait_se、#vo</h2><p><code>#bgm 音乐名[,循环]</code> 读取 <code>bgm</code>，省略循环参数或填 1 循环，0 只播一次。<code>#bgm_stop</code> 停止音乐。<code>#se 音效名[,循环]</code> 读取 <code>se</code>，默认或 0 只播一次，1 循环。<code>#se_stop</code> 停止音效，<code>#wait_se</code> 等音效结束或收到推进操作。不要在无限循环的音效后依赖自然播完。<code>#vo 语音名</code> 读取 <code>voice</code>，通常紧接着写对应对白。</p>
+<pre>#bgm theme,1
+#se bell,0
+#wait_se
+#vo line001
+#say 小夏,有人来了。
+#bgm_stop</pre>
+</section><section id="topic64"><h2>#movie、#wait、#waitkey</h2><p><code>#movie opening</code> 播放 <code>video/opening.mp4</code>，目标平台需支持对应视频格式。<code>#wait 500</code> 等半秒，<code>#waitkey</code> 等待用户推进。定时等待适合控制演出节奏；需要玩家决定何时继续时用 <code>#waitkey</code>。某些旧移植脚本会写成 <code>#wait 500２</code>，工作台按 CPyMO 的规则读取前面的半角整数，试玩时等待 500 毫秒。新脚本用半角数字可避免不同引擎对这类旧写法的解释不一致。</p>
+</section><section id="topic65"><h2>#load 和 #config</h2><p><code>#load</code> 显示读档菜单，<code>#load 编号</code> 尝试读指定存档。工作台的 6 个栏位内部序号为 0–5，例如 <code>#load 0</code> 对应界面上的存档 1。<code>#config</code> 打开游戏设置。系统面板按播放器实现，和其他平台的样式、选项可能不同。</p>
+</section><section id="topic66"><h2>#album 和 #music 鉴赏菜单</h2><p><code>#album</code> 默认查找 <code>script/album_list.txt</code>，<code>#album gallery</code> 改用 <code>script/gallery.txt</code>。对应背景放在 <code>bg</code>，面向原版时还应核对 <code>system/albumbg.png</code>、<code>system/cvthumb.png</code>。<code>#music</code> 使用 <code>script/music_list.txt</code> 与 <code>bgm</code>。鉴赏列表和剧情脚本用途不同，工作台按半角逗号分隔的完整字段匹配素材名，例如音乐列表一行可写 <code>theme,主题曲</code>。若没有任何匹配项，工作台鉴赏面板会列出这一类全部可用素材；其他引擎的展示与解锁规则可能不同。</p>
+</section></article><article><h1>CPyMO 语法参考 · YukimiScript</h1><section id="topic67"><h2>场景与对白：从 start.ykm 开始</h2><p>新建「CPyMO · YukimiScript」入门示例，把 src/start.ykm 替换为下面的内容。它使用示例自带的 canvas 和 guide。若使用空白工程，请把背景改为 logo2，并去掉立绘指令。按 F5，选「追上去」和「留在原地」分别检查两次。</p>
+<pre>- scene &quot;start&quot;
+@__define_character a &quot;向导&quot;
+@bg &quot;canvas&quot; BG_NOFADE 0
+@chara 1 &quot;guide&quot; 50 0 300
+雪刚停，路上多了一串脚印。
+a:要跟我一起去看看吗？
+@sel &quot;追上去&quot;
+@sel &quot;留在原地&quot;
+@sel_do
+@if_sel 0
+  a:跟紧我。
+@else
+  我在路边等他回来。
+@endif</pre>
+<ul><li>每个 .ykm 应有和文件同名的场景。入口由 gameconfig.txt 中的 startscript 决定，不含后缀。场景写成 - scene &quot;名字&quot;。</li>
+<li>指令以 @ 开头，参数用空格隔开，字符串用半角双引号。# 开始注释；把旧版 #say 直接贴进 .ykm 会变成注释。</li>
+<li>旁白直接写一行。角色在场景开头用 @__define_character 声明，之后用符号加半角冒号发言。跨场景共享角色时，把声明放在同一文件开头的 - scene &quot;$init&quot; 中。</li>
+<li>文本本身带有 # 或方括号等特殊符号时，可使用下面的显式文本写法，避免误当成注释或指令。引号和反斜杠在字符串内要转义。</li>
+</ul>
+<pre>@__text_begin
+@__text_type &quot;请在 #sel 下写选项。&quot;
+@__text_end false</pre>
+</section><section id="topic68"><h2>跳转、变量与选项</h2><p>@sel 每项一行，@sel_do 显示这些选项，FSEL 从 0 开始。@if_sel 0 相当于 @if FSEL eq 0。用 @elif、@else 处理其他情况，最后写 @endif。比较符 eq、ne、lt、le、gt、ge 依次为等于、不等于、小于、小于等于、大于、大于等于。</p>
+<pre>@set F1 0
+@add F1 2
+@sub F1 1
+@if_goto F1 ge 1 &quot;bridge&quot;
+@goto &quot;home&quot;
+- scene &quot;bridge&quot;
+前面是桥。
+@goto &quot;home&quot;
+- scene &quot;home&quot;
+到家了。</pre>
+<p>@goto 和 @if_goto 使用同一文件中的场景名。用 @change &quot;ending&quot; 转到 ending.ykm；若想回到调用位置，使用 @call &quot;side&quot;，在 side.ykm 中用 @ret 返回。@rand F1 1 6 将 1 至 6 范围内的随机整数写入 F1。以 S 开头的是全局变量。</p>
+</section><section id="topic69"><h2>背景、立绘、坐标与颜色</h2><pre>@bg &quot;canvas&quot; BG_ALPHA 350
+@chara_y cm5 1 &quot;guide&quot; 50 0 0 300
+@chara_pos 1 65 0 cm5
+@wait 500
+@chara_cls a 300
+@fade_out 0x000000 500
+@fade_in 500</pre>
+<p>@bg 的参数依次是文件名、转场和毫秒数。BG_NOFADE 直接切换，BG_ALPHA 淡入，BG_FADE 淡出再切换。更换背景会清除立绘。文件名不写目录或扩展名。</p>
+<p>@chara 的参数为编号、图片名、横向百分比、图层和时长。@chara_y 在最前面加锚点、横坐标后加纵坐标。cm0 至 cm6 依次为左上、顶中、右上、中心、左下、底中、右下。@chara_cls a 清除全部角色，指定编号则清除一人。颜色可写 black、white、red、green、blue 或 0xRRGGBB。</p>
+</section><section id="topic70"><h2>音乐、语音、视频与等待</h2><pre>@bgm &quot;theme&quot; true
+@se &quot;bell&quot; false
+@wait_se
+@vo &quot;line001&quot;
+门铃响了。
+@bgm_stop
+@movie &quot;opening&quot;
+@waitkey</pre>
+<p>把示例中的文件名替换为工程的素材名。@bgm 对应 bgm 文件夹，@se 对应 se，@vo 对应 voice，@movie 对应 video。true 循环播放，false 只播放一次。@se_stop 停止音效，@wait_se 等音效结束。@wait 500 等半秒，@waitkey 等一次输入。</p>
+</section><section id="topic71"><h2>如何查错与核对编译结果</h2><p>旧版 #label 改用场景，#goto 改为 @goto，#change 改为 @change。F1 能搜索常用指令和参数示例。编译器报告未知指令时，先核对大小写、参数类型、字符串引号以及 @if 是否缺少 @endif。工作台使用内置 libpymo.ykm；额外的宏库或自定义构建步骤需要另行处理。</p>
+<p>实时预览中，一条源指令可能展开为多条 PyMO 指令。F7 可查看只读编译结果。需要正式输出时用「转译 → 编译 YukimiScript」，需要验证原生效果时用「发布 → CPyMO 试玩」。</p>
+</section></article><a class="top" href="#home">回到顶部 ↑</a></main><script>'use strict';
+const search = document.querySelector('#search');
+const statusLine = document.querySelector('#status');
+const links = Array.from(document.querySelectorAll('.chapter a'));
+const entries = links.map(link => {
+  const section = document.querySelector(link.hash);
+  return [link, (section.parentElement.firstElementChild.textContent + ' ' + section.textContent).toLowerCase()];
+});
+function searchTopics() {
+  const q = search.value.trim().toLowerCase();
+  let count = 0;
+  for (const [link, text] of entries) {
+    link.hidden = !text.includes(q);
+    if (!link.hidden) count++;
+  }
+  for (const group of document.querySelectorAll('nav .chapter')) group.hidden = !group.querySelector('a:not([hidden])');
+  for (const heading of document.querySelectorAll('nav h2')) heading.hidden = !!q;
+  statusLine.textContent = !q ? '' : count ? '找到 ' + count + ' 个主题，回车查看第一项。' : '未找到相关主题，请换一个关键词。';
+}
+search.addEventListener('input', searchTopics);
+search.addEventListener('keydown', event => {
+  if (event.key === 'Escape') { search.value = ''; searchTopics(); }
+  if (event.key === 'Enter') document.querySelector('.chapter a:not([hidden])')?.click();
+});
+</script></body></html>

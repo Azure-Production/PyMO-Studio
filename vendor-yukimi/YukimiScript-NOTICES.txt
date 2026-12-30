@@ -1,0 +1,17 @@
+YukimiScript Command Line Tool for Windows x64 (ykmc.exe)
+Copyright (c) 2021 Strrationalism. MIT, see YukimiScript-LICENSE.txt.
+Unmodified executable from YukimiScript v0.8.3:
+https://github.com/Strrationalism/YukimiScript/releases/tag/v0.8.3
+https://github.com/Strrationalism/YukimiScript/releases/download/v0.8.3/YukimiScript.Command.Line.Tool.for.Windows.x64.zip
+SHA-256: bf9e9f2fcc1ac071df36dace19b5db9879d2cf5f7cb55da8ee2f003f6eb3728d
+
+libpymo.ykm — PyMO API wrapper for YukimiScript, from CPyMO
+CPyMO © 2020 Seng-Jik 许兴逸 and contributors. See CPyMO-LICENSE.txt (AGPL v3).
+The original library is distributed here in its complete, unmodified source form.
+https://github.com/Strrationalism/CPyMO/blob/5a746bc72a4a8c127e0aee7deb20bf415c385ae2/libpymo.ykm
+SHA-256: 26d891cb922a246e7066f5bb4461ba337a9245e387e7b96dca96879d3ce18389
+
+Project layout and compiler arguments follow CPyMO-YukimiScript-Template:
+https://github.com/Strrationalism/CPyMO-YukimiScript-Template
+The Studio integration invokes ykmc as a separate process. Neither the compiler nor
+the library is included in exported game projects by PyMO Studio.

@@ -1,0 +1,54 @@
+body {
+  margin: 0;
+  user-select: none;
+  font-family: 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
+}
+.splash-photo {
+  display: block;
+}
+.splash-body {
+  top: 45%;
+  width: 46%;
+  font-size: 11px;
+  line-height: 1.42;
+}
+.studio-rights span {
+  display: block;
+}
+.loading-line {
+  gap: 7px;
+  margin-bottom: 8px;
+}
+.loading-line i {
+  width: 10px;
+  height: 10px;
+}
+.splash-sources {
+  margin-top: 7px;
+  font-size: 10.5px;
+}
+.night-studio {
+  font-size: 10px;
+}
+.splash::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2563c7, #65ceff, #2563c7);
+  background-size: 200% 100%;
+  animation: sweep 1.7s linear infinite;
+}
+@keyframes sweep {
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash::after {
+    animation: none;
+  }
+}
+.preview .splash::after {
+  display: none;
+}

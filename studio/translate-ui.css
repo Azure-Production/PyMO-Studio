@@ -1,0 +1,74 @@
+/* Native dialog and controls: completely scoped to the translation workbench. */
+dialog.ptx-dialog,dialog.ptx-confirm{box-sizing:border-box;color-scheme:light;position:fixed;inset:0;margin:auto;padding:0;border:1px solid #c8d0df;overflow:hidden;border-radius:13px;box-shadow:0 22px 78px #0d1c493d;background:#fff;color:#172846;letter-spacing:normal;font:13px/1.5 'Segoe UI','Microsoft YaHei UI','Microsoft YaHei',sans-serif;text-align:left}
+dialog.ptx-dialog{width:min(1420px,96vw);height:min(930px,94vh);max-width:96vw;max-height:94vh}
+dialog.ptx-dialog:not([open]),dialog.ptx-confirm:not([open]),.ptx-dialog [hidden]{display:none!important}
+dialog.ptx-dialog::backdrop,dialog.ptx-confirm::backdrop{background:#17244769;backdrop-filter:blur(2px)}
+.ptx-dialog *,.ptx-dialog *::before,.ptx-dialog *::after{box-sizing:border-box}
+.ptx-dialog .ptx-shell{display:flex;flex-direction:column;height:100%;min-height:0;overflow:auto;scrollbar-width:thin;background:#f4f6fa}
+.ptx-dialog .ptx-header,.ptx-dialog .ptx-tools,.ptx-dialog .ptx-options,.ptx-dialog .ptx-tabs,.ptx-dialog .ptx-footer,.ptx-dialog .ptx-pane-head,.ptx-dialog .ptx-group,.ptx-dialog .ptx-check,.ptx-dialog .ptx-confirm-buttons{display:flex;flex:none;align-items:center;gap:9px;min-width:0;color:inherit;text-align:left;margin:0;white-space:nowrap}
+.ptx-dialog .ptx-header{padding:10px 17px 10px 20px;background:#fff;border-bottom:1px solid #e1e6ef;gap:11px}
+.ptx-dialog .ptx-mark{flex:none;width:32px;height:32px;object-fit:contain}
+.ptx-dialog .ptx-title{font-size:16px;line-height:1.5;font-weight:600;color:#192a4a}
+.ptx-dialog .ptx-subhead{margin-right:auto;padding-left:12px;border-left:1px solid #d4dae6;color:#6c7890;overflow:hidden;text-overflow:ellipsis}
+.ptx-dialog .ptx-tools{padding:11px 20px;background:#fff;border-bottom:1px solid #dde2ec;flex-wrap:wrap}
+.ptx-dialog .ptx-options{padding:9px 20px 0;flex-wrap:wrap}
+.ptx-dialog .ptx-spacer{flex:1 1 auto;min-width:0}
+.ptx-dialog .ptx-caption,.ptx-dialog .ptx-option-note{font-size:12px;color:#52617b;letter-spacing:normal}
+.ptx-dialog .ptx-group,.ptx-dialog .ptx-check{gap:6px}
+.ptx-dialog button,.ptx-dialog input,.ptx-dialog select,.ptx-dialog textarea{font:inherit;line-height:1.4;color:inherit;position:static;min-width:0;min-height:0;box-shadow:none;letter-spacing:normal;background:white;outline:none;transition:border-color .13s,background-color .13s;margin:0;text-transform:none}
+.ptx-dialog button,.ptx-dialog input,.ptx-dialog select{display:inline-flex;flex:none;align-items:center;justify-content:center;padding:0 11px;border:1px solid #ced6e4;border-radius:6px;white-space:nowrap;max-width:100%;width:auto;height:32px;color:#243750;font-size:13px;cursor:pointer}
+.ptx-dialog .ptx-input{cursor:text;width:170px;font:13px/1.5 'Segoe UI','Microsoft YaHei UI',sans-serif}
+.ptx-dialog .ptx-input[type=number]{width:77px;padding:0 6px}
+.ptx-dialog .ptx-input[type=checkbox]{width:15px;height:15px;appearance:auto;accent-color:#3458ce;cursor:pointer}
+.ptx-dialog .ptx-input[aria-invalid=true]{border-color:#c7464a}
+.ptx-dialog select.ptx-select{display:inline-block;appearance:auto;padding:0 5px 0 8px;font-size:12px;max-width:142px}
+.ptx-dialog button:hover:not(:disabled){color:#274bbd;border-color:#99afe7;background:#eff3ff}
+.ptx-dialog button:focus-visible,.ptx-dialog select:focus-visible,.ptx-dialog .ptx-input:focus-visible{outline:2px solid #819bed;outline-offset:1px}
+.ptx-dialog button.ptx-plain,.ptx-dialog button.ptx-close,.ptx-dialog button.ptx-tab{border-color:transparent;background:transparent;color:#3458ce;padding:0 8px}
+.ptx-dialog button.ptx-close{width:32px;height:32px;font:23px/1 'Segoe UI',sans-serif;color:#54647c}
+.ptx-dialog button.ptx-primary{background:#3458ce;border-color:#3458ce;color:#fff;font-weight:600;padding:0 17px}
+.ptx-dialog button.ptx-primary:hover:not(:disabled){background:#2647b9;border-color:#2647b9;color:#fff}
+.ptx-dialog :disabled{opacity:.48;cursor:default;filter:none}
+.ptx-dialog .ptx-split{flex:1 1 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:174px;gap:12px;margin:14px 20px 12px}
+.ptx-dialog .ptx-pane,.ptx-dialog .ptx-results{display:flex;flex-direction:column;min-width:0;min-height:0;border-radius:8px;overflow:hidden;border:1px solid #d5dce9;background:white}
+.ptx-dialog .ptx-pane:focus-within{border-color:#819bed;box-shadow:0 0 0 1px #d3dfff}
+.ptx-dialog .ptx-pane-head{height:37px;border-bottom:1px solid #e3e8f0;padding:0 13px;background:#fff}
+.ptx-dialog .ptx-pane-title{font-size:13px;color:#243754;font-weight:600}
+.ptx-dialog .ptx-pane-description,.ptx-dialog .ptx-pane-stats,.ptx-dialog .ptx-totals{color:#75829a;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ptx-dialog .ptx-pane-description[data-stale=true]{color:#99540a}
+.ptx-dialog .ptx-pane-stats{margin-left:auto;flex-shrink:0}
+.ptx-dialog .ptx-pane-body{display:flex;flex:1 1 0;overflow:hidden;background:white;min-height:0;min-width:0}
+.ptx-dialog .ptx-gutter{flex:none;overflow:hidden;text-align:right;background:#f8f9fc;border-right:1px solid #edf0f5;padding:10px 8px 0 0;color:#8996ac;user-select:none;white-space:pre;font:12px/22px Consolas,monospace}
+.ptx-dialog .ptx-numbers{white-space:pre;line-height:22px}
+.ptx-dialog .ptx-code{display:block;flex:1 1 0;width:0;height:100%;min-height:0;resize:none;outline:none;white-space:pre;word-break:normal;overflow-wrap:normal;overflow:auto;tab-size:4;scrollbar-width:thin;scrollbar-color:#c2cadb transparent;border:none;border-radius:0;margin:0;padding:10px 12px;font:14px/22px Consolas,'Microsoft YaHei UI',monospace;cursor:text;background:white;color:#1b2944;text-align:left;user-select:text}
+.ptx-dialog .ptx-code:focus{border:none;box-shadow:none;outline:none}
+.ptx-dialog .ptx-code::placeholder{color:#8793a9;font-size:13px;white-space:pre-wrap}
+.ptx-dialog .ptx-code::selection{color:#1d336d;background:#cddcff}
+.ptx-dialog .ptx-results{margin:0 20px;flex:0 1 clamp(135px,24vh,228px);min-height:120px}
+.ptx-dialog .ptx-tabs{padding:4px 10px 4px 6px;gap:4px;border-bottom:1px solid #e3e8f0}
+.ptx-dialog button.ptx-tab{height:31px;padding:0 11px;color:#596782;font-weight:500}
+.ptx-dialog button.ptx-tab[aria-pressed=true]{background:#edf2ff;color:#294fbf;font-weight:600}
+.ptx-dialog .ptx-totals{flex:1 1 0;padding-left:9px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.ptx-dialog .ptx-detail{flex:1 1 0;overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#bec9df transparent}
+.ptx-dialog .ptx-nothing{height:100%;display:grid;place-items:center;padding:10px 16px;text-align:center;color:#697a95;font-size:13px}
+.ptx-dialog button.ptx-issue,.ptx-dialog .ptx-asset,.ptx-dialog .ptx-record{display:grid;grid-template-columns:94px minmax(150px,1.2fr) minmax(120px,1fr);align-items:center;gap:12px;margin:0;width:100%;height:auto;min-height:34px;line-height:1.5;text-align:left;justify-content:start;padding:6px 15px;white-space:normal;border:0;border-bottom:1px solid #edf0f6;border-radius:0;font-size:12px;color:#344462;background:white}
+.ptx-dialog button.ptx-issue:hover:not(:disabled){background:#f3f6ff;border-color:#e1e7f8}
+.ptx-dialog .ptx-asset{grid-template-columns:94px minmax(0,1fr) 20px minmax(0,1fr)}
+.ptx-dialog .ptx-record{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+.ptx-dialog .ptx-availability,.ptx-dialog .ptx-line,.ptx-dialog [data-level=warn]{color:#965409;font-variant-numeric:tabular-nums}
+.ptx-dialog .ptx-availability[data-present=true],.ptx-dialog [data-level=good]{color:#136d54}
+.ptx-dialog .ptx-line::before{content:'';display:inline-block;margin-right:7px;width:6px;height:6px;border-radius:50%;background:#d7912c;vertical-align:middle}
+.ptx-dialog .ptx-excerpt,.ptx-dialog .ptx-ref{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#68758d;background:transparent;padding:0;font:12px/1.6 Consolas,'Microsoft YaHei UI',monospace}
+.ptx-dialog .ptx-explain{overflow-wrap:anywhere}
+.ptx-dialog .ptx-status{flex:none;min-height:35px;padding:8px 21px;color:#566781;font-size:12px;overflow-wrap:anywhere;max-height:70px;overflow:auto;user-select:text}
+.ptx-dialog .ptx-status[data-level=warn]{color:#925213}
+.ptx-dialog .ptx-status[data-level=good]{color:#116850}
+.ptx-dialog .ptx-status[data-level=error]{color:#b12432}
+.ptx-dialog .ptx-footer{padding:13px 20px;gap:12px;background:white;border-top:1px solid #dce2ec;flex-wrap:wrap}
+.ptx-dialog .ptx-footer button{height:34px}
+.ptx-dialog .ptx-footer .ptx-check{cursor:pointer}
+dialog.ptx-confirm{padding:23px;width:min(420px,85vw);max-width:85vw;max-height:90vh;line-height:1.8;overflow:auto}
+.ptx-dialog .ptx-confirm-text{font-size:14px;white-space:pre-line;overflow-wrap:anywhere}
+.ptx-dialog .ptx-confirm-buttons{justify-content:flex-end;margin-top:23px}
+@media(max-width:980px){.ptx-dialog .ptx-tools,.ptx-dialog .ptx-footer{padding:9px 12px;gap:6px}.ptx-dialog .ptx-split,.ptx-dialog .ptx-results{margin-left:12px;margin-right:12px}.ptx-dialog .ptx-split{gap:8px}.ptx-dialog .ptx-tools .ptx-spacer{display:none}.ptx-dialog .ptx-options{padding-left:12px}.ptx-dialog .ptx-tabs{gap:0}.ptx-dialog button.ptx-tab{padding:0 6px}.ptx-dialog .ptx-status{padding:7px 12px}.ptx-dialog .ptx-input{width:140px}}
+@media(max-height:650px){.ptx-dialog .ptx-header{padding-block:5px}.ptx-dialog .ptx-tools,.ptx-dialog .ptx-footer{padding-block:7px}.ptx-dialog .ptx-split{margin-block:8px}.ptx-dialog .ptx-results{flex-basis:122px;min-height:105px}}

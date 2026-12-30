@@ -1,0 +1,14 @@
+#title {{TITLE}} · 主菜单
+#label PHONE_MENU
+#bg canvas,BG_NOFADE,0
+#text {{TITLE}},12,15,88,38,#FFFFFF,26,1
+#select_text 3,开始教程,读取存档,游戏设置,23,53,77,95,#FFFFFF,0
+#if FSEL=0,goto PHONE_STORY
+#if FSEL=1,goto PHONE_LOAD
+#config
+#goto PHONE_MENU
+#label PHONE_LOAD
+#load
+#goto PHONE_MENU
+#label PHONE_STORY
+

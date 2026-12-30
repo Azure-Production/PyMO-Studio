@@ -1,0 +1,81 @@
+.xref .xref-bar,
+.xref-label,
+.xref .xref-item,
+.xref .xref-hit,
+.xref .xref-next {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.xref .xref-bar {
+  margin-bottom: 12px;
+}
+.xref .segments button {
+  padding: 0 18px;
+  height: 28px;
+  font-size: 13px;
+}
+.xref-columns {
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  gap: 17px;
+}
+.xref-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: clamp(210px, 53vh, 580px);
+}
+.xref-label {
+  justify-content: space-between;
+  padding: 10px 7px 7px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.xref-list {
+  flex: 1;
+  min-height: 0;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: auto;
+  padding: 3px;
+}
+.xref .xref-item,
+.xref .xref-hit,
+.xref .xref-next {
+  width: 100%;
+  padding: 7px 9px;
+  text-align: left;
+  justify-content: space-between;
+}
+.xref .xref-hit {
+  justify-content: flex-start;
+  font-family: Consolas, 'Microsoft YaHei UI', monospace;
+}
+.xref .xref-next {
+  justify-content: center;
+  color: var(--blue);
+}
+.xref .xref-hit > span:first-child {
+  flex: 0 0 28%;
+}
+.xref .xref-role {
+  font-size: 12px;
+  color: var(--muted);
+  flex: 0 0 16%;
+}
+.xref-count {
+  font:
+    12px/1.5 Consolas,
+    monospace;
+  color: var(--muted);
+}
+.xref-list button.active {
+  background: var(--soft);
+  color: var(--blue);
+  box-shadow: inset 3px 0 var(--blue);
+}
+.xref > footer .small {
+  max-width: 51%;
+}

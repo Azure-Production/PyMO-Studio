@@ -1,0 +1,59 @@
+#ribbon.insert-ribbon {
+  padding-inline: 10px;
+}
+/* Keep the common commands on one row down to the minimum Studio window width. */
+.insert-ribbon .insert-group {
+  padding-inline: clamp(5px, 1vw, 15px);
+  gap: 1px;
+}
+.insert-ribbon .insert-group:first-child {
+  padding-inline-start: 0;
+}
+.insert-ribbon .insert-row {
+  min-height: 0;
+  gap: 5px;
+}
+.insert-ribbon .insert-large {
+  min-width: 53px;
+  height: min(100%, 66px);
+  padding-inline: 8px;
+  align-self: center;
+}
+.insert-ribbon .insert-large[data-action='say'],
+.insert-ribbon .insert-large[data-action='narrate'] {
+  min-width: 60px;
+  color: var(--blue);
+  background: var(--soft);
+  font-weight: 600;
+}
+.insert-ribbon .insert-large:is([data-action='say'], [data-action='narrate']):hover {
+  background: var(--hover);
+}
+.insert-ribbon .insert-grid {
+  display: grid;
+  gap: 1px 2px;
+  align-content: center;
+}
+.insert-ribbon .insert-grid[data-columns='2'] {
+  grid-template-columns: repeat(2, max-content);
+}
+.insert-ribbon .insert-small {
+  min-height: 20px;
+  padding: 2px 5px;
+  justify-content: flex-start;
+  font-size: 12px;
+}
+.insert-ribbon .insert-small svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+.insert-ribbon .insert-caption {
+  color: var(--muted);
+  letter-spacing: 0;
+}
+@media (prefers-color-scheme: dark) {
+  .insert-ribbon .insert-small svg {
+    color: color-mix(in srgb, var(--accent) 45%, var(--blue));
+  }
+}
