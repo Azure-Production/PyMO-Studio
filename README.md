@@ -20,7 +20,8 @@
   <a href="https://pymostudio.pages.dev/">官网</a> ·
   <a href="./manual/guide.md">使用手册</a> ·
   <a href="./CHANGELOG.md">更新记录</a> ·
-  <a href="https://github.com/Strrationalism/CPyMO">上游项目 CPyMO</a>
+  <a href="https://github.com/Strrationalism/CPyMO">上游 CPyMO</a> ·
+  <a href="https://github.com/Azure-Production/PyMO-Studio/tree/fork-cpymo">CPyMO Fork 分支</a>
 </p>
 
 **PyMO Studio** 把剧本、分镜和场景预览放在同一个窗口里。把光标移到一句对白，就能看到这一刻的背景、立绘和文字。想知道玩家选了另一条路会发生什么，按 **F5** 就能从头试玩。
@@ -119,7 +120,9 @@ npm start
 
 ## 项目来源与许可
 
-[**Strrationalism/CPyMO**](https://github.com/Strrationalism/CPyMO) 是 PyMO Studio 的上游引擎项目。CPyMO 由许兴逸（Seng-Jik）用 C 语言重写经典 PyMO 引擎。Studio 使用上游的 `libpymo.ykm` 编译剧本，并独立调用 `cpymo-tool` 完成平台转换、资源精简和相册缓存生成。
+本项目的 [**fork-cpymo 分支**](https://github.com/Azure-Production/PyMO-Studio/tree/fork-cpymo) **Fork 自 [Strrationalism/CPyMO](https://github.com/Strrationalism/CPyMO)**。该分支从上游提交 [5a746bc](https://github.com/Strrationalism/CPyMO/commit/5a746bc72a4a8c127e0aee7deb20bf415c385ae2) 分出，[合入了 PyMO Studio 的独立开发历史](https://github.com/Azure-Production/PyMO-Studio/commit/055b0e90782492f6a42cd3cc00120dac62f9e506)。
+
+CPyMO 由许兴逸（Seng-Jik）用 C 语言重写经典 PyMO 引擎。Studio 使用上游的 `libpymo.ykm` 编译剧本，并独立调用 `cpymo-tool` 完成平台转换、资源精简和相册缓存生成。
 
 - **PyMO** © 2011 chen_xin_ming · [原版许可](./studio/PYMO-LICENSE.txt)
 - **CPyMO** © 2020 Seng-Jik 许兴逸及贡献者 · [工具与对应源码](./vendor-cpymo/CPyMO-README.txt) · [AGPL-3.0](./vendor-cpymo/CPyMO-AGPL-3.0.txt)
