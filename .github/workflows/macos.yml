@@ -53,10 +53,21 @@ jobs:
           npm run prepareAssets
       - name: Provide FFmpeg for media tests
         run: |
-          if ! command -v ffmpeg >/dev/null; then
-            HOMEBREW_NO_AUTO_UPDATE=1 brew install ffmpeg
-          fi
-          ffmpeg -version
+          case "$ARCH" in
+            arm64) digest=8923876afa8db5585022d7860ec7e589af192f441c56793971276d450ed3bbfa ;;
+            x64) digest=929b375c1182d956c51f7ac25e0b2b0411fb01f6f407aa15c9758efeb4242106 ;;
+            *) exit 1 ;;
+          esac
+          bin="$RUNNER_TEMP/pymo-media-test"
+          mkdir -p "$bin"
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-darwin-$ARCH.gz" \
+            -o "$bin/ffmpeg.gz"
+          printf '%s  %s\n' "$digest" "$bin/ffmpeg.gz" | shasum -a 256 --check
+          gzip -dc "$bin/ffmpeg.gz" > "$bin/ffmpeg"
+          chmod +x "$bin/ffmpeg"
+          "$bin/ffmpeg" -version
+          echo "$bin" >> "$GITHUB_PATH"
       - name: Run editor tests
         run: npm test
       - name: Compile native tools
