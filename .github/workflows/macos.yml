@@ -16,6 +16,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: macos-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+
 jobs:
   build:
     name: macOS (${{ matrix.arch }})
@@ -47,6 +51,12 @@ jobs:
           node -e 'if (process.platform !== "darwin" || process.arch !== process.env.ARCH) process.exit(1)'
           npm ci
           npm run prepareAssets
+      - name: Provide FFmpeg for media tests
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            HOMEBREW_NO_AUTO_UPDATE=1 brew install ffmpeg
+          fi
+          ffmpeg -version
       - name: Run editor tests
         run: npm test
       - name: Compile native tools

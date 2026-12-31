@@ -61,11 +61,15 @@ cp -- "$src/LICENSE" "$stage/YukimiScript-LICENSE.txt"
 printf 'YukimiScript %s built for macOS using .NET 10.\nSource: https://github.com/Strrationalism/YukimiScript/tree/v%s\n' \
   "$version" "$version" > "$stage/YukimiScript-NOTICES.txt"
 for runtime in "$scratch/packages/microsoft.netcore.app.runtime.osx-$arch"/*; do
-  for license in "$runtime"/[Ll][Ii][Cc][Ee][Nn][Ss][Ee]* "$runtime"/[Tt][Hh][Ii][Rr][Dd]-[Pp][Aa][Rr][Tt][Yy]*; do
-    [[ -f "$license" ]] || continue
-    cp -- "$license" "$stage/dotnet-$(basename -- "$license")"
-  done
+  cp -- "$runtime/LICENSE.TXT" "$stage/dotnet-LICENSE.txt"
+  cp -- "$runtime/THIRD-PARTY-NOTICES.TXT" "$stage/dotnet-THIRD-PARTY-NOTICES.txt"
 done
+# The FSharp.Core NuGet package carries publisher attribution and an MIT expression.
+for fsharp in "$scratch/packages/fsharp.core"/*; do
+  cp -- "$fsharp/fsharp.core.nuspec" "$stage/FSharp.Core.nuspec"
+done
+sed 's/Copyright (c) .NET Foundation and Contributors/Copyright (c) Microsoft Corporation./' \
+  "$stage/dotnet-LICENSE.txt" > "$stage/FSharp.Core-LICENSE.txt"
 
 printf '%s\n' '- scene "start"' 'macOS smoke.' > "$scratch/start.ykm"
 YKM_LIB_PATH="$repo/vendor-yukimi" "$stage/ykmc" "$scratch/start.ykm" \
