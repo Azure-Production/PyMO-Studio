@@ -1,8 +1,19 @@
 // Shared by the editor and the standalone Windows player.
 (function (root) {
   'use strict';
-  const fallback = '"Microsoft YaHei", "Microsoft YaHei UI", sans-serif';
-  const presets = [
+  const mac = root.studio?.platform === 'darwin';
+  const fallback = mac ? '"PingFang SC", "Hiragino Sans GB", system-ui, sans-serif' :
+    '"Microsoft YaHei", "Microsoft YaHei UI", sans-serif';
+  const macPresets = [
+    ['pingfang', '苹方 · PingFang SC'],
+    ['hiragino', '冬青黑体 · Hiragino Sans GB'],
+    ['songti', '宋体 · Songti SC'],
+    ['kaiti-sc', '楷体 · Kaiti SC'],
+    ['menlo', 'Menlo'],
+  ];
+  const presets = mac ? [
+    ['auto', '工程字体 / 默认'], ...macPresets, ['arial', 'Arial'], ['georgia', 'Georgia'],
+  ] : [
     ['auto', '工程字体 / 默认'],
     ['yahei', '微软雅黑 · Microsoft YaHei'],
     ['dengxian', '等线 · DengXian'],
@@ -28,6 +39,7 @@
     ['arial', 'Arial'],
     ['georgia', 'Georgia'],
     ['consolas', 'Consolas'],
+    ...macPresets.map(([key, label]) => [key, label.split(' · ').at(-1)]),
   ]);
   const cache = new Map();
   let id = 0;

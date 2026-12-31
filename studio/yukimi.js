@@ -14,6 +14,8 @@ const tools = path.join(
   path.dirname(__dirname),
   path.basename(__dirname) === 'app.asar' ? 'tools' : 'vendor-yukimi',
 );
+const packaged = path.basename(__dirname) === 'app.asar';
+const compilerName = process.platform === 'win32' ? 'ykmc.exe' : 'ykmc';
 
 function list(root, folder, ext) {
   const dir = Project.dir(root, folder);
@@ -145,13 +147,14 @@ async function compileScripts(project, doc, parent, compilerExe, maps) {
 
 async function compileJobs(jobs, parent, compilerExe, maps, scripts = Object.create(null)) {
   parent = fs.realpathSync(parent);
-  const compiler = compilerExe || path.join(tools, 'ykmc.exe');
+  const compiler = compilerExe || (!packaged && process.platform !== 'win32' && process.env.PYMO_YKMC) ||
+    path.join(tools, compilerName);
   if (
     !path.isAbsolute(compiler) ||
     !fs.existsSync(compiler) ||
     !fs.existsSync(path.join(tools, 'libpymo.ykm'))
   )
-    throw Error('未找到 ykmc.exe 或 libpymo.ykm。请重新安装或完整解压便携版。');
+    throw Error('未找到 ' + compilerName + ' 或 libpymo.ykm。请重新安装或完整解压便携版。');
   Project.plain(compiler);
   const temp = fs.mkdtempSync(path.join(parent, '.pymo-ykm-'));
   try {

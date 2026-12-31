@@ -290,7 +290,7 @@ window.StudioContext = (() => {
         close();
       }
       if (
-        e.ctrlKey &&
+        shortcutMod(e) &&
         e.key.toLowerCase() === 'a' &&
         !e.target.closest?.('input,textarea,select,.cm-content')
       ) {

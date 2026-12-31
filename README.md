@@ -117,6 +117,25 @@ npm start
 
 </details>
 
+## macOS 构建
+
+[GitHub Actions](./.github/workflows/macos.yml) 从 26.0（261230）源码生成 Apple Silicon（arm64）和 Intel（x64）两种 DMG，支持 macOS 14 及以上版本。每个架构分别验证安装镜像、启动打包后的编辑器，并提供 SHA-256 校验文件。可在工作流运行页的 **Artifacts** 里下载，发布后也可在 [26.0 Release](https://github.com/Azure-Production/PyMO-Studio/releases/tag/v26.0-261230) 下载。
+
+打开对应的磁盘映像，把 PyMO Studio 拖到「应用程序」。这两个构建未经过 Apple Developer ID 签名与公证，首次打开时可能被 macOS 拦截。
+
+macOS 版可编辑、预览和试玩 PyMO / CPyMO 工程，附带原生 YukimiScript 编译器。Windows 游戏打包、CPyMO 平台转换与外部播放器、AI Agent 命令行暂未移植。压缩及部分媒体转换需要另行安装 FFmpeg；支持从 Homebrew 默认位置发现。保存、打开等主快捷键使用 Command。
+
+在对应架构的 Mac 上安装 Node.js 24、.NET SDK 10 和 Xcode 命令行工具后，也可本地构建：
+
+~~~sh
+npm ci
+arch=arm64  # Intel Mac 改为 x64
+bash tools/build-macos-tools.sh "$arch"
+node tools/build-macos.cjs "$arch"
+~~~
+
+构建产物位于 `dist/macos/`。
+
 ## 项目来源与许可
 
 [**Strrationalism/CPyMO**](https://github.com/Strrationalism/CPyMO) 是 PyMO Studio 的上游引擎项目。CPyMO 由许兴逸（Seng-Jik）用 C 语言重写经典 PyMO 引擎。Studio 使用上游的 `libpymo.ykm` 编译剧本，并独立调用 `cpymo-tool` 完成平台转换、资源精简和相册缓存生成。

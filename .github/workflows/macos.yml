@@ -1,0 +1,109 @@
+name: Build macOS DMGs
+
+on:
+  push:
+    branches: [main, ci/macos-26.0]
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: 'Attach both DMGs and their checksums to v26.0-261230'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: macOS (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x64
+    env:
+      ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Install locked dependencies and prepare assets
+        run: |
+          node -e 'if (process.platform !== "darwin" || process.arch !== process.env.ARCH) process.exit(1)'
+          npm ci
+          npm run prepareAssets
+      - name: Run editor tests
+        run: npm test
+      - name: Compile native tools
+        run: bash tools/build-macos-tools.sh "$ARCH"
+      - name: Build and verify the disk image
+        run: node tools/build-macos.cjs "$ARCH"
+      - name: Generate SHA-256 checksum
+        working-directory: dist/macos
+        run: |
+          file="PyMO-Studio-26.0-261230-macOS-$ARCH.dmg"
+          shasum -a 256 "$file" > "$file.sha256"
+          shasum -a 256 -c "$file.sha256"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: PyMO-Studio-26.0-261230-macOS-${{ matrix.arch }}
+          path: |
+            dist/macos/*.dmg
+            dist/macos/*.dmg.sha256
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    name: Attach verified builds to 26.0
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish_release
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: macos-release-v26.0-261230
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: PyMO-Studio-26.0-261230-macOS-*
+          path: release-assets
+          merge-multiple: true
+      - name: Verify and add macOS assets without overwriting existing downloads
+        working-directory: release-assets
+        run: |
+          tag=v26.0-261230
+          existing="$(gh release view "$tag" --json assets --jq '.assets[].name')"
+          files=()
+          for arch in arm64 x64; do
+            dmg="PyMO-Studio-26.0-261230-macOS-$arch.dmg"
+            sha="$dmg.sha256"
+            sha256sum --check --strict "$sha"
+            for file in "$dmg" "$sha"; do
+              if grep -Fxq -- "$file" <<< "$existing"; then
+                echo "Asset already exists: $file" >&2
+                exit 1
+              fi
+              files+=("$file")
+            done
+          done
+          gh release upload "$tag" "${files[@]}"

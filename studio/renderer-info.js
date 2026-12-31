@@ -169,7 +169,7 @@ function gameInfo() {
     }
     m.close();
     if (saveAll) await save();
-    else if (edited) toast('游戏信息已应用，按 Ctrl+S 保存工程。');
+    else if (edited) toast(shortcutText('游戏信息已应用，按 Ctrl+S 保存工程。'));
   };
   m.cancel();
   const applyBtn = m.add('应用', () => apply(false));
@@ -228,7 +228,7 @@ function gameInfo() {
   };
   m.d.onkeydown = (e) => {
     if (e.isComposing || e.repeat) return;
-    if (e.ctrlKey && e.key.toLowerCase() === 's') {
+    if (shortcutMod(e) && e.key.toLowerCase() === 's') {
       e.preventDefault();
       saveBtn.click();
     } else if (e.key === 'Enter' && [title, author].includes(e.target)) applyBtn.click();

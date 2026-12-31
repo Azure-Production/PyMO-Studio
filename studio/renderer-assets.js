@@ -143,7 +143,9 @@ function importDialog(which = 'bg') {
             (k === 'bg'
               ? '背景缩放到 ' + project.config.imagesize.replace(',', ' × ') + '。'
               : '立绘或界面素材保留原尺寸。')
-          : '目标格式为 ' + project.config[k + 'format'] + '，内置 FFmpeg 将自动转换音频。';
+          : '目标格式为 ' + project.config[k + 'format'] + (macStudio
+            ? '，音频转换需要 FFmpeg，可通过 Homebrew 安装。'
+            : '，内置 FFmpeg 将自动转换音频。');
   };
   cat.onchange();
   m.cancel();
@@ -244,15 +246,15 @@ function publishMenu() {
       '补齐启动图并打包安卓引擎需要的资源，导出后可复制到手机运行目录。',
       'Smartphone',
     ],
-  ])
-    m.body.append(
-      option(name, desc, icon, () => {
-        m.close();
-        return publish(key);
-      }),
-    );
+  ]) {
+    if (hasAction(key)) m.body.append(option(name, desc, icon, () => {
+      m.close();
+      return publish(key);
+    }));
+  }
+  if (macStudio) m.body.append(div('hint', 'Windows 游戏导出需使用 Windows 版 PyMO Studio。'));
   m.body.append(
-    option(
+    (!isYukimi() || hasAction('cpymo')) ? option(
       isYukimi() ? 'CPyMO 平台转换' : '转为 CPyMO 工程',
       isYukimi() ? '转换平台、精简资源或生成相册缓存。' : '生成可编辑的 YukimiScript 源工程。',
       'ArrowRightLeft',
@@ -260,7 +262,7 @@ function publishMenu() {
         m.close();
         return isYukimi() ? cpymoPanel() : toCpymoPanel();
       },
-    ),
+    ) : div('hint', '此 macOS 版本未包含 CPyMO 平台转换工具，可在「转译」编译当前工程。'),
     div(
       'hint',
       '安卓导出会补齐 LOGO1/LOGO2 启动图，并检查背景格式。复制整个工程目录到 PyMO 安卓版的游戏目录后再启动。',

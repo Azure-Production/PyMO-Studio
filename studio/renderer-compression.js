@@ -6,7 +6,8 @@ function compressionDialog() {
   m.d.setAttribute('aria-label', '压缩素材');
   const settings = div('compression-settings');
   settings.append(
-    el('p', '', '使用内置 FFmpeg 创建一份压缩工程，包含当前编辑内容，原工程保持不变。'),
+    el('p', '', (macStudio ? '使用 FFmpeg（可通过 Homebrew 安装）' : '使用内置 FFmpeg') +
+      '创建一份压缩工程，包含当前编辑内容，原工程保持不变。'),
   );
   const picks = el('fieldset', 'compression-picks');
   picks.append(el('legend', '', '素材类型'));

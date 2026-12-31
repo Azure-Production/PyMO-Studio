@@ -1,6 +1,7 @@
 'use strict';
 
 async function agentPanel() {
+  if (macStudio) return toast('AI Agent 命令行工具目前仅支持 Windows。');
   const pr = project;
   const root = pr.root;
   const data = await invoke('agentProfiles', { root });

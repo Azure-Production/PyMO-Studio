@@ -11,7 +11,7 @@ function newProject() {
     title = field(form, '游戏名称', '我的故事', 'text', true),
     templates = [
       ['sample', '入门教程 · 对话与分支'],
-      ['eden', 'Eden樂園 · 简体中文示例'],
+      ...(project.edenTemplateAvailable ? [['eden', 'Eden樂園 · 简体中文示例']] : []),
       ['branch', '双分支故事'],
       ['phone', '菜单教程 · 320 × 240'],
       ['blank', '空白剧本'],
@@ -91,7 +91,7 @@ function newProject() {
       : templates;
     type.replaceChildren(...choices.map(([value, label]) => new Option(label, value)));
     type.value = choices.some(([value]) => value === selectedKind) ? selectedKind : 'sample';
-    edenTemplate.hidden = source;
+    edenTemplate.hidden = source || !project.edenTemplateAvailable;
     formatHint.textContent = source
       ? '编辑 src 文件夹中的 .ykm 文件。保存保留源文件，按 F5 编译当前内容并试玩。'
       : '直接编辑 script 文件夹中的 .txt 剧本，可使用分镜、指令插入和逐行场景预览。';
@@ -276,7 +276,7 @@ function settings() {
     async () => {
       const name = title.value.trim();
       if (!name || /[,\n\r]/.test(name)) throw Error('请填写有效的游戏名称，不能包含半角逗号。');
-      if (/\\[rn]/.test(name)) throw Error('请按 Ctrl+I 在「游戏信息」中分别填写标题和署名。');
+      if (/\\[rn]/.test(name)) throw Error(shortcutText('请按 Ctrl+I 在「游戏信息」中分别填写标题和署名。'));
       if (
         ![width, height].every(
           (n) => Number.isInteger(+n.value) && +n.value >= 100 && +n.value <= 16384,
@@ -302,7 +302,7 @@ function settings() {
       for (const [f, n] of Object.entries(fmt)) patch[f + 'format'] = n.value;
       applyConfig(patch);
       m.close();
-      toast('设置已应用，按 Ctrl+S 写入工程。');
+      toast(shortcutText('设置已应用，按 Ctrl+S 写入工程。'));
     },
     true,
   );
@@ -388,7 +388,7 @@ function talk(narrate = false) {
   text.dataset.gameText = 'body';
   text.rows = 4;
   text.placeholder = '输入要显示的文字…';
-  m.body.append(div('hint', '半角逗号将转为全角；换行写成 PyMO 的 \\r。Ctrl+Enter 插入。'));
+  m.body.append(div('hint', shortcutText('半角逗号将转为全角；换行写成 PyMO 的 \\r。Ctrl+Enter 插入。')));
   m.cancel();
   const b = m.add(
     '插入到当前行后',
@@ -403,7 +403,7 @@ function talk(narrate = false) {
     'Plus',
   );
   m.d.onkeydown = (e) => {
-    if (e.ctrlKey && e.key === 'Enter') b.click();
+    if (shortcutMod(e) && e.key === 'Enter') b.click();
   };
   m.show();
 }
