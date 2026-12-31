@@ -16,8 +16,8 @@ const product = 'PyMO Studio';
 const identifier = 'com.azure-production.pymo-studio';
 const deps = ['iconv-lite', 'safer-buffer', 'fflate', 'seek-bzip', 'commander', 'resedit', 'pe-library', 'pngjs'];
 
-function run(command, args, timeout = 180000) {
-  const r = spawnSync(command, args, { cwd: root, encoding: 'utf8', timeout });
+function run(command, args, timeout = 180000, env = process.env) {
+  const r = spawnSync(command, args, { cwd: root, encoding: 'utf8', timeout, env });
   if (r.error) throw r.error;
   if (r.status !== 0) throw Error(command + ' ' + args.join(' ') + ' failed (' + (r.status ?? r.signal) + '):\n' + r.stdout + r.stderr);
   return r.stdout.trim();
@@ -93,7 +93,7 @@ async function archive(resources, temp, arch) {
   fs.cpSync(path.join(root, 'build', 'macos-tools', arch), tools, { recursive: true });
   assert(fs.statSync(path.join(tools, 'ykmc')).isFile(), 'Native YukimiScript compiler is missing');
   fs.accessSync(path.join(tools, 'ykmc'), fs.constants.X_OK);
-  for (const file of ['libpymo.ykm', 'CPyMO-LICENSE.txt', 'YukimiScript-LICENSE.txt', 'YukimiScript-NOTICES.txt']) {
+  for (const file of ['libpymo.ykm', 'CPyMO-LICENSE.txt']) {
     fs.copyFileSync(path.join(root, 'vendor-yukimi', file), path.join(tools, file));
   }
   if (fs.existsSync(path.join(tools, 'cpymo-tool'))) {
@@ -245,6 +245,14 @@ async function build(arch) {
       const mounted = path.join(mount, path.basename(app));
       assert.equal(fs.readlinkSync(path.join(mount, 'Applications')), '/Applications');
       run('/usr/bin/codesign', ['--verify', '--deep', '--strict', mounted]);
+      const tools = path.join(mounted, 'Contents', 'Resources', 'tools');
+      const source = path.join(temp, 'start.ykm');
+      const output = path.join(temp, 'start.txt');
+      fs.writeFileSync(source, '- scene "start"\nmacOS smoke.\n');
+      run(path.join(tools, 'ykmc'), [source, '--target-pymo', output, '-L' + tools, '-lpymo', '-g'], 30000, {
+        ...process.env, YKM_LIB_PATH: tools,
+      });
+      assert.match(fs.readFileSync(output, 'utf8'), /^#say macOS smoke\.$/m);
       await smoke(path.join(mounted, 'Contents', 'MacOS', product), temp);
     } finally {
       try { run('/usr/bin/hdiutil', ['detach', mount]); }
