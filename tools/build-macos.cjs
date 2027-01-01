@@ -30,9 +30,12 @@ function plist(key, file, value) {
   run('/usr/bin/plutil', [exists ? '-replace' : '-insert', key, '-string', value, file]);
 }
 
-function rebrand(contents, name, bundleId) {
+function rebrand(contents, name, bundleId, executable) {
   const info = path.join(contents, 'Info.plist');
-  const current = plist('CFBundleExecutable', info);
+  // Electron helper plists omit CFBundleExecutable; their executable uses the
+  // helper bundle name. The main app still declares its executable explicitly.
+  const current = executable || plist('CFBundleExecutable', info);
+  assert(fs.statSync(path.join(contents, 'MacOS', current)).isFile(), 'Missing bundle executable: ' + current);
   const target = path.join(contents, 'MacOS', name);
   fs.renameSync(path.join(contents, 'MacOS', current), target);
   for (const [k, v] of Object.entries({
@@ -223,7 +226,7 @@ async function build(arch) {
       const name = product + ' Helper' + (variant ? ' (' + variant + ')' : '');
       const original = path.join(framework, file);
       const renamed = path.join(framework, name + '.app');
-      rebrand(path.join(original, 'Contents'), name, identifier + '.helper' + (variant && variant !== 'Renderer' ? '.' + variant : ''));
+      rebrand(path.join(original, 'Contents'), name, identifier + '.helper' + (variant && variant !== 'Renderer' ? '.' + variant : ''), path.basename(file, '.app'));
       fs.renameSync(original, renamed);
       sign(renamed);
     }
