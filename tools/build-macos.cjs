@@ -49,8 +49,38 @@ function rebrand(contents, name, bundleId, executable) {
   return target;
 }
 
-function sign(app) {
-  run('/usr/bin/codesign', ['--force', '--sign', '-', '--timestamp=none', app]);
+function signTree(app) {
+  const binaries = [], bundles = [];
+  const magics = new Set([0xfeedface, 0xcefaedfe, 0xfeedfacf, 0xcffaedfe, 0xcafebabe, 0xbebafeca, 0xcafebabf, 0xbfbafeca]);
+  function visit(dir) {
+    if (/\.(app|framework|xpc)$/.test(dir)) bundles.push(dir);
+    for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
+      const file = path.join(dir, item.name);
+      if (item.isDirectory()) visit(file);
+      else if (item.isFile()) {
+        const header = Buffer.alloc(4), fd = fs.openSync(file, 'r');
+        try {
+          if (fs.readSync(fd, header, 0, 4, 0) === 4 && magics.has(header.readUInt32BE())) binaries.push(file);
+        } finally { fs.closeSync(fd); }
+      }
+    }
+  }
+  visit(app);
+  // Signing a bundle's primary executable can seal the enclosing bundle. Leave
+  // it for the bundle target so every nested framework/library is signed first.
+  const primary = new Set(bundles.map(bundle => fs.realpathSync(bundle.endsWith('.framework')
+    ? path.join(bundle, path.basename(bundle, '.framework'))
+    : path.join(bundle, 'Contents', 'MacOS', plist('CFBundleExecutable', path.join(bundle, 'Contents', 'Info.plist'))))));
+  const targets = [...binaries.filter(file => !primary.has(fs.realpathSync(file))), ...bundles]
+    .sort((a, b) => b.split(path.sep).length - a.split(path.sep).length);
+  for (const target of targets) {
+    const executable = /\.(app|xpc)$/.test(target) ||
+      (!target.endsWith('.framework') && /\bexecutable\b/.test(run('/usr/bin/file', ['-b', target])));
+    const args = ['--force', '--sign', '-', '--timestamp=none'];
+    if (executable) args.push('--entitlements', path.join(__dirname, 'macos-entitlements.plist'));
+    run('/usr/bin/codesign', [...args, target]);
+  }
+  console.log('Ad-hoc signed native code and bundles from the inside out:', targets.length);
 }
 
 async function icon(contents, temp) {
@@ -228,12 +258,11 @@ async function build(arch) {
       const renamed = path.join(framework, name + '.app');
       rebrand(path.join(original, 'Contents'), name, identifier + '.helper' + (variant && variant !== 'Renderer' ? '.' + variant : ''), path.basename(file, '.app'));
       fs.renameSync(original, renamed);
-      sign(renamed);
     }
     await icon(contents, temp);
     await archive(resources, temp, arch);
     run('/usr/bin/lipo', [binary, '-verify_arch', arch === 'x64' ? 'x86_64' : arch]);
-    sign(app);
+    signTree(app);
     run('/usr/bin/codesign', ['--verify', '--deep', '--strict', app]);
 
     fs.symlinkSync('/Applications', path.join(image, 'Applications'));
