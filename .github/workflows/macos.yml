@@ -29,7 +29,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - runner: macos-15
+          - runner: macos-26
             arch: arm64
           - runner: macos-15-intel
             arch: x64
@@ -69,10 +69,14 @@ jobs:
           "$bin/ffmpeg" -version
           echo "$bin" >> "$GITHUB_PATH"
           echo "PYMO_FFMPEG=$bin/ffmpeg" >> "$GITHUB_ENV"
+      - name: Compile native tools
+        run: |
+          bash tools/build-macos-tools.sh "$ARCH"
+          compiler="$GITHUB_WORKSPACE/build/macos-tools/$ARCH/ykmc"
+          test -f "$compiler" && test -x "$compiler"
+          echo "PYMO_YKMC=$compiler" >> "$GITHUB_ENV"
       - name: Run editor tests
         run: npm test
-      - name: Compile native tools
-        run: bash tools/build-macos-tools.sh "$ARCH"
       - name: Build and verify the disk image
         run: node tools/build-macos.cjs "$ARCH"
       - name: Generate SHA-256 checksum

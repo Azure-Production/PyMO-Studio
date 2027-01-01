@@ -8,7 +8,14 @@ const Y = require('../studio/yukimi');
 const Project = require('../studio/project');
 const Engine = require('../studio/engine');
 
-const windows = { skip: process.platform !== 'win32' || process.arch !== 'x64' };
+const nativeCompiler = process.platform === 'darwin' && process.env.PYMO_YKMC;
+if (nativeCompiler) {
+  assert(path.isAbsolute(nativeCompiler), 'PYMO_YKMC must be an absolute executable path');
+  assert(fs.existsSync(nativeCompiler), 'PYMO_YKMC must exist');
+  assert(fs.statSync(nativeCompiler).isFile(), 'PYMO_YKMC must be a file');
+  fs.accessSync(nativeCompiler, fs.constants.X_OK);
+}
+const compilerTest = { skip: !((process.platform === 'win32' && process.arch === 'x64') || nativeCompiler) };
 function template(t) {
   const parent = fs.mkdtempSync(path.join(__dirname, 'ykm-'));
   const root = path.join(parent, '剧本 源码');
@@ -49,7 +56,7 @@ test('Open the source, not its build; neither detection nor inspection mutates t
   assert.equal(Y.resolveRoot(root), root);
 });
 
-test('Agent reads .ykm source and rejects invalid edits without touching the project', windows, async t => {
+test('Agent reads .ykm source and rejects invalid edits without touching the project', compilerTest, async t => {
   const { root } = template(t);
   const { run } = require('../studio/agent-core');
   const info = await run(root, 'inspect');
@@ -72,7 +79,7 @@ test('Agent reads .ykm source and rejects invalid edits without touching the pro
   assert.equal(fs.existsSync(path.join(root, 'script')), false);
 });
 
-test('Agent compiles CPyMO source, tracks only .ykm changes, and publishes a runnable copy', windows, async t => {
+test('Agent compiles CPyMO source, tracks only .ykm changes, and publishes a runnable copy', compilerTest, async t => {
   const { parent } = template(t);
   const root = path.join(parent, '源剧本');
   const { dispatch } = require('../studio/agent-tools');
@@ -118,7 +125,7 @@ test('Agent compiles CPyMO source, tracks only .ykm changes, and publishes a run
   assert.deepEqual(fs.readFileSync(file), before);
 });
 
-test('Agent reports source lines, protects mixed script inputs and never runs a custom pipe', windows, async t => {
+test('Agent reports source lines, protects mixed script inputs and never runs a custom pipe', compilerTest, async t => {
   const { root, put } = template(t);
   const { run } = require('../studio/agent-core');
   const call = (action, args) => run(root, action, args);
@@ -147,7 +154,7 @@ test('Agent reports source lines, protects mixed script inputs and never runs a 
   assert.equal((await call('read', { script: 'startup' })).hash, hash);
 });
 
-test('New source templates, dirty preview, source history, errors and mixed editable copies', windows, async t => {
+test('New source templates, dirty preview, source history, errors and mixed editable copies', compilerTest, async t => {
   const { parent } = template(t);
   for (const kind of ['sample', 'blank']) {
     const project = Project.create(parent, '新作', kind, '1280,720', 'start', 'cpymo');
@@ -189,7 +196,7 @@ test('New source templates, dirty preview, source history, errors and mixed edit
 
 test(
   'Bundled ykmc produces a playable independent copy with assets and no build tools',
-  windows,
+  compilerTest,
   async (t) => {
     const { root, parent, put } = template(t);
     put('bg/sea.png', fs.readFileSync(path.join(__dirname, '../studio/icon.png')));
@@ -205,7 +212,7 @@ test(
     assert.equal(player.next().text, '你好，世界！');
     assert.equal(player.next().text, '再见！');
     assert.equal(game.assets[0].file, 'sea.png');
-    for (const name of ['src', 'project-config.pipe', 'libpymo.ykm', 'ykmc.exe', 'build'])
+    for (const name of ['src', 'project-config.pipe', 'libpymo.ykm', 'ykmc', 'ykmc.exe', 'build'])
       assert.equal(fs.existsSync(path.join(dest, name)), false);
     assert.equal(
       fs.readFileSync(path.join(root, 'build/script/startup.txt'), 'utf8'),
@@ -217,7 +224,7 @@ test(
 
 test(
   'Compiler diagnostics identify the failing script and leave no incomplete copy',
-  windows,
+  compilerTest,
   async (t) => {
     const { root, parent, put } = template(t);
     put('src/ending.ykm', '- scene "ending"\n@unknown_macro\n');

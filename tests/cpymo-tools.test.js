@@ -24,13 +24,9 @@ function fixture(t) {
   return { exe, ffmpeg, parent, project, doc };
 }
 
-test('CPyMO rejects unsupported targets, unsafe asset fields, output nesting and PAK truncation', async (t) => {
-  const opts = fixture(t);
+test('CPyMO rejects unsupported targets and unsafe asset fields before requiring native tools', async (t) => {
+  const opts = { ...fixture(t), exe: undefined, ffmpeg: undefined };
   await assert.rejects(runTool({ ...opts, action: 'foo' }), /转换目标/);
-  await assert.rejects(
-    runTool({ ...opts, parent: opts.project.root, action: 'strip' }),
-    /原工程之外/,
-  );
   for (const line of [
     '#change ../outside',
     '#bgm music%TEST%',
@@ -42,6 +38,23 @@ test('CPyMO rejects unsupported targets, unsafe asset fields, output nesting and
     opts.doc.scripts.start = '#say 甲,这段文字 100% 正确。\n' + line;
     await assert.rejects(runTool({ ...opts, action: 'psp' }), /文件名|选项数量/);
   }
+  assert.deepEqual(fs.readdirSync(opts.parent), ['中文测试工程']);
+});
+
+test('CPyMO validates Windows executables and rejects output inside the source', win, async (t) => {
+  const opts = { ...fixture(t), ffmpeg: undefined };
+  await assert.rejects(
+    runTool({ ...opts, exe: process.execPath, action: 'strip' }),
+    /cpymo-tool\.exe/,
+  );
+  await assert.rejects(
+    runTool({ ...opts, ffmpeg: process.execPath, action: 'strip' }),
+    /ffmpeg\.exe/,
+  );
+  await assert.rejects(
+    runTool({ ...opts, parent: opts.project.root, action: 'strip' }),
+    /原工程之外/,
+  );
   assert.deepEqual(fs.readdirSync(opts.parent), ['中文测试工程']);
 });
 

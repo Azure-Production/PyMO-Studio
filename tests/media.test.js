@@ -95,12 +95,17 @@ if (process.versions.electron && process.argv.includes('--check-media-image')) {
     assert.deepEqual(h.added,[]); assert.match(h.issues.join(),/硬链接/);
   });
   test('missing FFmpeg reports format mismatch without writing mislabeled audio',async t=>{
-    const {root,write}=fixture(t);const file=write('audio.wav',wave());const previous = process.env.PATH;
-    try {
-      process.env.PATH = '';
-      const r = await importFiles({root,folder:'bgm',paths:[file]});
-      assert.deepEqual(r.added,[]);assert.match(r.issues.join(),/FFmpeg/);assert.deepEqual(fs.readdirSync(path.join(root,'bgm')),[]);
-    } finally { process.env.PATH = previous; }
+    const {root,write}=fixture(t);const file=write('audio.wav',wave());
+    const stat=fs.promises.stat.bind(fs.promises);
+    // Include packaged tools, explicit overrides and Homebrew, independently of
+    // which FFmpeg installations happen to be available on the test machine.
+    t.mock.method(fs.promises,'stat',async (name,...args)=>{
+      if(typeof name==='string' && /^ffmpeg(?:\.exe)?$/.test(path.basename(name)))
+        throw Object.assign(new Error('FFmpeg not installed'),{code:'ENOENT'});
+      return stat(name,...args);
+    });
+    const r = await importFiles({root,folder:'bgm',paths:[file]});
+    assert.deepEqual(r.added,[]);assert.match(r.issues.join(),/FFmpeg/);assert.deepEqual(fs.readdirSync(path.join(root,'bgm')),[]);
   });
   test('available FFmpeg transcodes a real wave file and removes staging artifacts',async t=>{
     const {root,write}=fixture(t);const file=write('声音 & (1).wav',wave());
