@@ -7,7 +7,14 @@ const Project = require('../studio/project'),
   Engine = require('../studio/engine');
 const Y = require('../studio/yukimi'),
   { convert } = require('../studio/pymo-to-yukimi');
-const windows = { skip: process.platform !== 'win32' || process.arch !== 'x64' };
+const nativeCompiler = process.platform === 'darwin' && process.env.PYMO_YKMC;
+if (nativeCompiler) {
+  assert(path.isAbsolute(nativeCompiler), 'PYMO_YKMC must be an absolute executable path');
+  assert(fs.existsSync(nativeCompiler), 'PYMO_YKMC must exist');
+  assert(fs.statSync(nativeCompiler).isFile(), 'PYMO_YKMC must be a file');
+  fs.accessSync(nativeCompiler, fs.constants.X_OK);
+}
+const compilerTest = { skip: !((process.platform === 'win32' && process.arch === 'x64') || nativeCompiler) };
 function sample(t) {
   const parent = fs.mkdtempSync(path.join(__dirname, 'migration-'));
   t.after(() => {
@@ -39,7 +46,7 @@ function play(scripts, config, choice) {
 }
 test(
   'Migration preserves unsaved prose, special characters, both routes, cast, assets and other chapters',
-  windows,
+  compilerTest,
   async (t) => {
     const { parent, pr } = sample(t);
     const source =
@@ -62,7 +69,7 @@ test(
 );
 test(
   'Mixed project retains unknown commands, does not overwrite output or leave an empty source project',
-  windows,
+  compilerTest,
   async (t) => {
     const { parent, pr } = sample(t);
     const other = '#custom_method x\n#say 旧章';
@@ -81,7 +88,7 @@ test(
     assert.deepEqual(fs.readdirSync(parent), before);
   },
 );
-test('Every CPyMO palette example compiles with the shipped library', windows, async (t) => {
+test('Every CPyMO palette example compiles with the shipped library', compilerTest, async (t) => {
   const { parent } = sample(t);
   const examples = require('../studio/yukimi-reference');
   const scripts = Object.fromEntries(

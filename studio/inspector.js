@@ -94,11 +94,11 @@
         if (!input.reportValidity()) return;
       }
       return action();
-    }, 'fill', label + '  Ctrl+Enter');
+    }, 'fill', shortcutText(label + '  Ctrl+Enter'));
     apply.setAttribute('aria-label', label);
     area.append(apply);
     box.addEventListener('keydown', event => {
-      if (event.key === 'Enter' && event.ctrlKey && !event.isComposing && !event.repeat) {
+      if (event.key === 'Enter' && shortcutMod(event) && !event.isComposing && !event.repeat) {
         event.preventDefault();
         event.stopPropagation();
         apply.click();
@@ -381,7 +381,7 @@
     applyAction(area, actions, () => validateChange(ctx, from, to, read(), historyLabel));
     if (extra) actions.append(extra);
     if (folder) actions.append(btn('素材库', 'Images', () => browse(folder), 'borderBtn'));
-    const shortcut = span('small', 'Ctrl + Enter');
+    const shortcut = span('small', shortcutText('Ctrl + Enter'));
     shortcut.style.marginLeft = 'auto';
     if (!folder && !extra) actions.append(shortcut);
     area.append(actions);

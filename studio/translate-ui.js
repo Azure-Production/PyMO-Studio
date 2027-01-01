@@ -116,7 +116,7 @@
     const example=action(tools,'载入示例',sample,'plain');
     const spacer=box('spacer',tools);
     const more=action(tools,'转译选项',toggleOptions,'plain');more.setAttribute('aria-expanded','false');
-    const run=action(tools,'转译为 PyMO  →',convert,'primary');run.title='Ctrl + Enter';
+    const run=action(tools,'转译为 PyMO  →',convert,'primary');run.title=shortcutText('Ctrl + Enter');
     const optionbar=box('options',shell);optionbar.hidden=true;
     const mode=select(optionbar,'转译方式',[['hybrid','混合转译'],['static','静态转译']],'hybrid');
     mode.title='混合转译会推演变量、宏和部分分支；静态转译只解析脚本中直接写出的指令。';
@@ -209,7 +209,7 @@
     }
     function updateSource() {
       sourceVersion++;controls();
-      message(stale()?'原文或转译选项已修改。重新转译后才能迁移、导出或导入。':'按 Ctrl + Enter 开始转译。',stale()?'warn':'');
+      message(stale()?'原文或转译选项已修改。重新转译后才能迁移、导出或导入。':shortcutText('按 Ctrl + Enter 开始转译。'),stale()?'warn':'');
     }
     function toggleOptions() {optionbar.hidden=!optionbar.hidden;more.setAttribute('aria-expanded',String(!optionbar.hidden));}
     function askUser(text,label) {
@@ -348,7 +348,7 @@
     dialog.addEventListener('cancel',e=>{if(e.target!==dialog)return;e.preventDefault();requestClose();});
     dialog.addEventListener('keydown',e=>{
       e.stopPropagation();if(ask.open)return;
-      if(e.ctrlKey&&e.key==='Enter'&&!e.isComposing){e.preventDefault();if(!busy)convert();}
+      if(shortcutMod(e)&&e.key==='Enter'&&!e.isComposing){e.preventDefault();if(!busy)convert();}
     });
     src.area.addEventListener('input',()=>{sourceDirty=true;updateSource();});
     dst.area.addEventListener('input',()=>{touchedOutput=dst.area.value!==output?.script;controls();if(!stale())message('右侧输出可直接导入。问题和素材清单仍对应最近一次转译。');});

@@ -57,6 +57,8 @@ let win,
 const recentTypes = new Map();
 const recentTypesFile = () => p.join(app.getPath('userData'), 'recent-formats.json');
 const title = 'PyMO Studio';
+const mac = process.platform === 'darwin';
+const hasEdenTemplate = !mac || fs.existsSync(p.join(p.dirname(__dirname), 'eden.asar'));
 // Importing main.js in an embedded test harness normally opens just the editor.
 const desktop = app.isPackaged || !module.parent || app.commandLine.hasSwitch('studio-startup');
 const Explorer = require('./explorer');
@@ -296,6 +298,7 @@ function activate(pr, boot = false) {
   return {
     ...Project.view(pr),
     eden: !player || isEden ? eden.credits : null,
+    edenTemplateAvailable: hasEdenTemplate,
     isEden,
     player,
     recovery,
@@ -486,7 +489,7 @@ async function action(cmd, a) {
   }
   switch (cmd) {
     case 'windowsFonts':
-      return require('./windows-fonts')();
+      return mac ? [] : require('./windows-fonts')();
     case 'clipboardCopy':
       if (typeof a.text !== 'string') throw Error('只能复制文本。');
       clipboard.writeText(a.text);
@@ -503,6 +506,10 @@ async function action(cmd, a) {
     case 'agentExportConfig':
     case 'agentShowConfig':
     case 'agentHandoff': {
+      if (mac) {
+        if (cmd === 'agentProfiles') return { available: false };
+        throw Error('此 macOS 版本未提供 AI Agent 命令行工具。');
+      }
       if (!project || project.root !== a.root) throw Error('当前工程已更换，请重新打开接入面板。');
       const root = project.root;
       const bin = p.dirname(process.execPath);
@@ -592,6 +599,7 @@ async function action(cmd, a) {
     case 'maxed':
       return win.isMaximized();
     case 'new': {
+      if (a.kind === 'eden' && !hasEdenTemplate) throw Error('此 macOS 版本未包含 Eden樂園示例。');
       Project.stem(a.name);
       const base = await folder('选择父目录，将新建「' + a.name + '」文件夹');
       return base ? activate(Project.create(base, a.name, a.kind, a.size, 'start', a.projectType)) : null;
@@ -738,6 +746,9 @@ async function action(cmd, a) {
       if (!target || a.root !== target.root) throw Error('当前工程已更换，请重试。');
       const compression = require('./compression');
       compression.checkedOptions(a.options);
+      const ffmpeg = mac ? await media.findFfmpeg() :
+        __dirname.endsWith('.asar') ? tool('', 'ffmpeg.exe') : process.env.PYMO_FFMPEG;
+      if (mac && !ffmpeg) throw Error(media.ffmpegMissing);
       const controller = new AbortController();
       const job = { controller };
       compressing = job;
@@ -745,7 +756,6 @@ async function action(cmd, a) {
         const parent = await folder('在原工程之外选择压缩副本的保存目录');
         if (!parent || controller.signal.aborted) return null;
         if (project !== target) throw Error('当前工程已更换，请重试。');
-        const ffmpeg = __dirname.endsWith('.asar') ? tool('', 'ffmpeg.exe') : process.env.PYMO_FFMPEG;
         const result = await compression.compress({
           project: target, doc: a.doc, options: a.options, parent, ffmpeg, signal: controller.signal,
           progress(data) {
@@ -818,6 +828,8 @@ async function action(cmd, a) {
     }
     case 'cpymoPlay':
     case 'cpymoConvert': {
+      if (mac) throw Error(cmd === 'cpymoPlay' ? '外部 CPyMO 播放器试玩仅适用于 Windows；按 F5 可在工作台内试玩。' :
+        '此 macOS 版本未包含 CPyMO 平台转换工具，可在「转译」编译当前工程。');
       const target = project;
       if (target?.projectType !== 'cpymo') throw Error('请先转为 CPyMO 工程。');
       if (a.root !== target.root) throw Error('当前工程已更换，请重试。');
@@ -848,7 +860,7 @@ async function action(cmd, a) {
         return result;
       }
       const devFfmpeg = process.env.PYMO_FFMPEG || [tool('release-ffmpeg/bin', 'ffmpeg.exe'),
-        ...process.env.PATH.split(p.delimiter).filter(d=>p.isAbsolute(d)).map(d=>p.join(d,'ffmpeg.exe'))].find(f=>fs.existsSync(f));
+        ...(process.env.PATH || '').split(p.delimiter).filter(d=>p.isAbsolute(d)).map(d=>p.join(d,'ffmpeg.exe'))].find(f=>fs.existsSync(f));
       const result = await require('./cpymo-tools').runTool({
         ...options, action: a.action, pack: a.pack === true,
         exe: tool('vendor-cpymo', 'cpymo-tool.exe'),
@@ -860,6 +872,7 @@ async function action(cmd, a) {
     case 'publish': {
       const { kind } = a;
       if (!['copy', 'pak', 'zip', 'win', 'android'].includes(kind)) throw Error('发布格式无效');
+      if (kind === 'win' && mac) throw Error('Windows 游戏导出需在 Windows 版 PyMO Studio 中进行。');
       if (kind === 'win' && !app.isPackaged)
         throw Error('请在打包的 PyMO Studio 中导出 Windows 游戏。');
       const input = kind === 'copy' ? { project, doc: a.doc } :
@@ -922,7 +935,10 @@ async function action(cmd, a) {
   }
 }
 async function launch() {
-  Menu.setApplicationMenu(null);
+  Menu.setApplicationMenu(mac ? Menu.buildFromTemplate([
+    { role: 'appMenu' },
+    { label: '编辑', submenu: [{ role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { role: 'selectAll' }] },
+  ]) : null);
   protocol.handle('pymo', serve);
   session.defaultSession.setPermissionRequestHandler((sender, permission, callback, details) =>
     callback(

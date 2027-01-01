@@ -1,6 +1,8 @@
 'use strict';
 const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('studio', {
+  platform: process.platform,
+  arch: process.arch,
   invoke: async (cmd, arg = {}) => {
     const res = await ipcRenderer.invoke('studio:request', cmd, arg);
     if (!res.ok) throw new Error(res.error);

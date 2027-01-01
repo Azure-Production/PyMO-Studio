@@ -132,7 +132,7 @@ function fontEditor({ tour = false, onClose, sampleText = '', sampleSpeaker = ''
     note.textContent =
       family.value === 'auto'
         ? '优先使用工程 TTF；未导入时使用微软雅黑。'
-        : '此选项使用 Windows 本机字体，不会随工程复制；玩家未安装时会使用备用字体。';
+        : '此选项使用本机字体，不会随工程复制；玩家未安装时会使用备用字体。';
     selected.ready?.then((ok) => {
       if (!ok && selected === current) note.textContent = '工程字体无法加载，预览已使用备用字体。';
     });
@@ -162,7 +162,7 @@ function fontEditor({ tour = false, onClose, sampleText = '', sampleSpeaker = ''
           project.font = state.font;
           refreshConfig({ keepInspector: true });
         });
-        toast('字体设置已应用，按 Ctrl+S 保存工程。');
+        toast(shortcutText('字体设置已应用，按 Ctrl+S 保存工程。'));
       }
       m.close();
     },

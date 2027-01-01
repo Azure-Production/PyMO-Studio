@@ -4,12 +4,18 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const Y = require('../studio/yukimi');
+const nativeCompiler = process.platform === 'darwin' && process.env.PYMO_YKMC;
+if (nativeCompiler) {
+  assert(path.isAbsolute(nativeCompiler), 'PYMO_YKMC must be an absolute executable path');
+  assert(fs.existsSync(nativeCompiler), 'PYMO_YKMC must exist');
+  assert(fs.statSync(nativeCompiler).isFile(), 'PYMO_YKMC must be a file');
+  fs.accessSync(nativeCompiler, fs.constants.X_OK);
+}
+const compilerTest = { skip: !((process.platform === 'win32' && process.arch === 'x64') || nativeCompiler) };
 
 test(
   'Live source map follows macros, repeated menus and reordered conditional arms',
-  {
-    skip: process.platform !== 'win32' || process.arch !== 'x64',
-  },
+  compilerTest,
   async (t) => {
     const root = fs.mkdtempSync(path.join(__dirname, 'ykm-preview-'));
     t.after(() => fs.rmdirSync(root)); // compiler must have cleaned all temporary files

@@ -26,7 +26,7 @@ function fontPicker(parent, initial, disabled, onChange) {
   input.type = 'text';
   input.spellcheck = false;
   input.autocomplete = 'off';
-  input.placeholder = '搜索字体中文名或英文名';
+  input.placeholder = macStudio ? '搜索常用字体' : '搜索字体中文名或英文名';
   input.setAttribute('role', 'combobox');
   input.setAttribute('aria-autocomplete', 'list');
   input.setAttribute('aria-controls', 'font-results');
@@ -54,7 +54,7 @@ function fontPicker(parent, initial, disabled, onChange) {
   });
   const reload = ib('RefreshCw', '刷新 Windows 已安装字体', () => load(true));
   input.disabled = toggle.disabled = disabled;
-  reload.hidden = disabled;
+  reload.hidden = disabled || macStudio;
   root.append(
     put(div('row'), label, div('spacer'), status, reload),
     put(div('font-combo'), input, toggle, list),
@@ -66,7 +66,7 @@ function fontPicker(parent, initial, disabled, onChange) {
       input.value =
         presets.get(value) || installed.get(value)?.label || StageFonts.systemName(value);
     input.title = input.value;
-    status.textContent = loading
+    status.textContent = macStudio ? 'macOS 常用字体' : loading
       ? '正在读取 Windows 字体…'
       : !ready
         ? '无法读取本机字体，可刷新重试'
@@ -177,7 +177,8 @@ function fontPicker(parent, initial, disabled, onChange) {
       else close();
     }
   };
-  load(false);
+  if (macStudio) sync();
+  else load(false);
   return {
     get value() {
       return value;

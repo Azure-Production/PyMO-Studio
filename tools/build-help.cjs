@@ -71,13 +71,16 @@ const head=(caption,charset,css)=>'<!DOCTYPE html>\n<html lang="zh-CN"><head><me
 const quick=href=>'<div class="quick">'+[['创建并试玩','写出第一句'],['标签、两条','制作选择分支'],['为什么看不到','查找常见问题'],['一行一条','PyMO 语法'],['场景与对白','CPyMO 语法'],['从 PyMO 转为','工程转换']].map(([p,l])=>link(href(find(p)),l)).join('')+'</div>';
 function web(logo){
   const hash=p=>'#'+p.id;
+  const mac=process.platform==='darwin';
+  const platform=mac?'macOS 14 及以上':'Windows 10 · 11';
+  const platformNote=mac?'<p><strong>macOS 版说明：</strong>打开对应架构的 DMG，将 PyMO Studio 拖入「应用程序」。保存、打开等主快捷键使用 Command；本手册其余章节中的 Ctrl 主快捷键在 macOS 上请使用 Command。编辑、预览、F5 试玩和 YukimiScript 编译均可使用；Windows 游戏打包、CPyMO 平台转换与外部播放器、AI Agent 命令行和 Eden 示例暂未提供。压缩及部分媒体转换需要另行安装 FFmpeg，可使用 Homebrew 安装，或从终端启动时将 PYMO_FFMPEG 设为 ffmpeg 的绝对路径。</p>':'';
   const content=chapterList(c=>'<div class="chapter"><h3>'+esc(c.title)+'</h3>'+c.pages.map(p=>link(hash(p),p.title)).join('')+'</div>');
   const body=chapters.map(c=>'<article><h1>'+esc(c.title)+'</h1>'+c.pages.map(p=>
     '<section id="'+p.id+'"><h2>'+esc(p.title)+'</h2>'+p.body+'</section>').join('')+'</article>').join('');
   return head(title,'utf-8','<style>'+read('help.css')+'</style>')+
     '<nav><a class="brand" href="#home"><img width="167" alt="PyMO Studio" src="data:image/png;base64,'+logo.toString('base64')+'"></a>'+
     '<label for="search">搜索手册</label><input id="search" type="search" placeholder="试试：标签、#say、存档"><p id="status" role="status"></p>'+content+'</nav>'+
-    '<main id="home"><div class="intro"><div class="crumb">PyMO Studio　/　Windows 10 · 11</div><h1>使用手册</h1><p>从空白剧本写出第一段对白，加入选项，再把故事发布给玩家。也可以直接查阅指令写法与常见问题。</p>'+quick(hash)+'</div>'+body+
+    '<main id="home"><div class="intro"><div class="crumb">PyMO Studio　/　'+platform+'</div><h1>使用手册</h1><p>从空白剧本写出第一段对白，加入选项，再把故事发布给玩家。也可以直接查阅指令写法与常见问题。</p>'+platformNote+quick(hash)+'</div>'+body+
     '<a class="top" href="#home">回到顶部 ↑</a></main><script>'+read('search.js')+'</script></body></html>';
 }
 function item(label,href){

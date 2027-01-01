@@ -168,26 +168,34 @@ async function picture(source, spec, config, item) {
   return result;
 }
 async function findFfmpeg() {
+  const mac = process.platform === 'darwin';
   const exe = process.platform === 'win32' ? 'ffmpeg.exe' : 'ffmpeg';
   const dirs = (process.env.PATH || '').split(path.delimiter);
+  if (mac) dirs.unshift(...(process.arch === 'arm64' ? ['/opt/homebrew/bin', '/usr/local/bin'] : ['/usr/local/bin', '/opt/homebrew/bin']));
   if (process.resourcesPath) dirs.unshift(path.join(process.resourcesPath,'tools'));
-  for (let dir of dirs) {
-    dir = dir.trim().replace(/^"(.*)"$/, '$1');
-    if (!path.isAbsolute(dir) || /^[\\/]{2}/.test(dir) || path.resolve(dir) === process.cwd()) continue;
-    const file = path.join(dir, exe);
+  const files = dirs.map((dir) => dir.trim().replace(/^"(.*)"$/, '$1'))
+    .filter((dir) => path.isAbsolute(dir) && !/^[\\/]{2}/.test(dir) && path.resolve(dir) !== process.cwd())
+    .map((dir) => path.join(dir, exe));
+  if (mac && path.basename(process.env.PYMO_FFMPEG || '') === exe) files.unshift(process.env.PYMO_FFMPEG);
+  for (const file of files) {
+    if (!path.isAbsolute(file) || /^[\\/]{2}/.test(file) || path.resolve(path.dirname(file)) === process.cwd()) continue;
     try {
       const stat = await fsp.stat(file);
       if (!stat.isFile()) continue;
       await fsp.access(file, fs.constants.X_OK);
-      return file;
+      // Homebrew's bin/ffmpeg is a symlink to the installed executable.
+      return mac ? await fsp.realpath(file) : file;
     } catch { /* not installed in this PATH entry */ }
   }
   return null;
 }
+const ffmpegMissing = process.platform === 'darwin'
+  ? '未找到 FFmpeg。请通过 Homebrew 安装 ffmpeg，或从终端启动时将 PYMO_FFMPEG 设为 ffmpeg 的绝对路径。'
+  : '未找到 FFmpeg，请修复工作台安装或将 FFmpeg 加入 PATH 并重启';
 async function runFfmpeg(ctx, args, kind) {
   ctx.ffmpeg ??= findFfmpeg();
   const exe = await ctx.ffmpeg;
-  if (!exe) fail('未找到 FFmpeg，请修复工作台安装或将 FFmpeg 加入 PATH 并重启');
+  if (!exe) fail(ffmpegMissing);
   ctx.signal?.throwIfAborted();
   const timeout = kind==='video' ? 3600000 : 180000;
   await new Promise((resolve,reject)=>{
@@ -676,4 +684,4 @@ async function transcodePreview({source,output,signal}) {
 async function importFiles(args = {}) { return run(args,'files'); }
 async function migrate(args = {}) { return run(args,'migrate'); }
 async function importResolved(args = {}) { return run(args,'resolved'); }
-module.exports = { importFiles, migrate, importResolved, extensions, transcodePreview };
+module.exports = { importFiles, migrate, importResolved, extensions, transcodePreview, findFfmpeg, ffmpegMissing };

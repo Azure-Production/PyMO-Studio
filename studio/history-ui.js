@@ -124,7 +124,7 @@ function operationHistory() {
   m.add('关闭', m.close, true);
   m.d.addEventListener('keydown', (e) => {
     const key = e.key.toLowerCase();
-    if (!e.ctrlKey || e.altKey || e.isComposing || !['z', 'y'].includes(key)) return;
+    if (!shortcutMod(e) || e.altKey || e.isComposing || !['z', 'y'].includes(key)) return;
     e.preventDefault();
     if (!e.repeat) (key === 'y' || e.shiftKey ? redoButton : undo).click();
   });

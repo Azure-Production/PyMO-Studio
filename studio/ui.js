@@ -1,5 +1,8 @@
 'use strict';
 const $=id=>document.getElementById(id),invoke=window.studio.invoke;
+const macStudio = studio.platform === 'darwin';
+const shortcutText = (text) => !macStudio ? text : text.replace(/Ctrl\+Y/g, '⌘⇧Z').replace(/Ctrl\s*\+\s*(?!\s|Space|空格)/g, '⌘');
+const shortcutMod = (event) => macStudio ? event.metaKey : event.ctrlKey;
 function el(tag,cls='',txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
 function put(parent,...items){parent.replaceChildren(...items.filter(Boolean));return parent}
 const div=(cls,txt)=>el('div',cls,txt), span=(cls,txt)=>el('span',cls,txt);
@@ -83,7 +86,7 @@ const yukimiRibbons={
 const sourceActionLabels={run:'编译并试玩', check:'编译检查', script:'新建 .ykm 脚本', commands:'CPyMO 语法', yukimi:'编译 YukimiScript'};
 const actionLabel=id=>(isYukimi()?sourceActionLabels[id]:null)||defActions[id][0];
 const shades={open:'#bc7a1c',new:'#285bcd',save:'#3351bc',bg:'#117e91',chara:'#8854bf',sel:'#b07124',say:'#305bc9',narrate:'#546b8e',import:'#147e7c',library:'#4864bf',map:'#704eb3',run:'#128052',here:'#127f57',check:'#148861',config:'#526888',commands:'#2f64bc',se:'#b55a1b',bgm:'#a05193',voice:'#207c82',video:'#7756b8',remove:'#b24a4a',win:'#3470cd',pak:'#ab6b19'};
-function actionButton(id,style='command',small=false){const [,icon,key]=defActions[id],name=actionLabel(id);const b=btn(small?'':name,icon,()=>act(id),style,name+(key?'  '+key:''));b.dataset.action=id;
+function actionButton(id,style='command',small=false){const [,icon,key]=defActions[id],name=actionLabel(id);const b=btn(small?'':name,icon,()=>act(id),style,name+(key?'  '+shortcutText(key):''));b.dataset.action=id;
  if(['autoImport','ons','kag','renpy'].includes(id)){
    b.classList.add('experimental');b.title=name+' · 实验性功能，正在开发中，不保证稳定性';
    b.setAttribute('aria-label',b.title);
@@ -139,7 +142,7 @@ function setupChrome(){lucide.createIcons();for(const name in ribbons){const b=b
  put($('quick'),...['save','undo','redo'].map(id=>actionButton(id,'iconBtn',true)));
  const max=ib('Square','最大化',()=>invoke('max'));function maxed(flag){put(max,ico(flag?'Copy':'Square'));max.title=flag?'还原':'最大化'}studio.onMax(maxed);invoke('maxed').then(maxed);
  put($('winKeys'),ib('Minus','最小化',()=>invoke('min')),max,ib('X','关闭窗口',()=>closeStudio()));
- put($('primary'),btn('试玩','Play',()=>act('run'),'borderBtn','从头试玩  F5'),btn('发布','PackageOpen',()=>act('publish'),'fill','发布游戏'),ib('ChevronsUpDown','切换功能区  Ctrl+F1',()=>act('collapse')));
+ put($('primary'),btn('试玩','Play',()=>act('run'),'borderBtn','从头试玩  F5'),btn('发布','PackageOpen',()=>act('publish'),'fill','发布游戏'),ib('ChevronsUpDown',shortcutText('切换功能区  Ctrl+F1'),()=>act('collapse')));
  put($('sideKeys'),...['script','scan','folder'].map(id=>actionButton(id,'iconBtn',true)));put($('sideFoot'),btn('导入素材','Import',()=>act('import'),'borderBtn'),btn('素材库','Images',()=>act('library'),'borderBtn'));
  put($('addTab'),ib('Plus','新建脚本',()=>act('script')));put($('modes'),btn('脚本','Code2',()=>setMode(false)),btn('分镜','Clapperboard',()=>setMode(true)));
  SceneLayout.init();

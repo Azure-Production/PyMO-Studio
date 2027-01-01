@@ -308,7 +308,7 @@ window.addEventListener(
   (e) => {
     if (
       e.isComposing ||
-      !e.ctrlKey ||
+      !shortcutMod(e) ||
       !e.shiftKey ||
       e.key.toLowerCase() !== 'f' ||
       document.querySelector('dialog[open]') ||

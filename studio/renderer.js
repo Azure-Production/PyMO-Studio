@@ -72,7 +72,8 @@ const classicActions = new Set([
   'tour',
 ]);
 const sourceActions = new Set(['cpymo', 'cpymoPlay', 'yukimi', 'cpymoRepo']);
-const hasAction = (id) => !(isYukimi() ? classicActions : sourceActions).has(id);
+const windowsActions = new Set(['win', 'cpymo', 'cpymoPlay', 'agent']);
+const hasAction = (id) => (!macStudio || !windowsActions.has(id)) && !(isYukimi() ? classicActions : sourceActions).has(id);
 const filtered = (f) => project.assets.filter((a) => a.folder === f);
 const entry = () =>
   Object.keys(project.scripts).find(
@@ -229,11 +230,13 @@ function help() {
       ],
       [
         '转换与发布',
-        '在「转译」编译为 PyMO 副本，或用「平台转换」处理资源。在「发布」可选本机 cpymo.exe 试玩，或导出 Windows 游戏。',
+        macStudio ? '在「转译」编译为 PyMO 副本，也可以导出工程 ZIP、PAK 或安卓工程。外部 CPyMO 播放器和平台转换工具未包含在 macOS 版中。' :
+          '在「转译」编译为 PyMO 副本，或用「平台转换」处理资源。在「发布」可选本机 cpymo.exe 试玩，或导出 Windows 游戏。',
       ],
-      ['帮助与协作', '在「帮助」中查看 CPyMO 上游源码、使用手册和 AI Agent 接入方式。'],
+      ['帮助与协作', macStudio ? '在「帮助」中查看 CPyMO 上游源码和使用手册。AI Agent 命令行工具目前仅支持 Windows。' :
+        '在「帮助」中查看 CPyMO 上游源码、使用手册和 AI Agent 接入方式。'],
     ])
-      m.body.append(el('b', '', title), el('p', 'hint', text));
+      m.body.append(el('b', '', title), el('p', 'hint', shortcutText(text)));
     m.add('CPyMO 语法', () => {
       m.close();
       yukimiPalette();
@@ -252,7 +255,8 @@ function help() {
     ],
     [
       '字体编辑',
-      '在「插入 → 字体编辑」或右击剧本、对白正文打开。在字体框输入中文或英文名搜索 Windows 已安装的字体，也可以选常用预设或导入 TTF。设置字号和色号后点「应用字体」，按 Ctrl+S 保存。选中的文字只用于试排，字体设置应用于整个工程。',
+      macStudio ? '在「插入 → 字体编辑」中选择 macOS 常用字体，或导入 TTF。设置字号和色号后点「应用字体」，按 Ctrl+S 保存。' :
+        '在「插入 → 字体编辑」或右击剧本、对白正文打开。在字体框输入中文或英文名搜索 Windows 已安装的字体，也可以选常用预设或导入 TTF。设置字号和色号后点「应用字体」，按 Ctrl+S 保存。选中的文字只用于试排，字体设置应用于整个工程。',
     ],
     [
       '剧本与场景',
@@ -260,7 +264,9 @@ function help() {
     ],
     [
       '素材',
-      '单击工程资源或素材库中的素材即可预览。滚轮缩放图片，拖动平移，双击切换原大与适应窗口；← / → 翻页，R 旋转，F 全屏。音视频可拖动进度条、调整音量与倍速，Page Up / Page Down 切换文件。剧本和配置旁的眼睛按钮可只读查看当前内容。内置 FFmpeg 会按工程设置转换格式。原版优先使用 PAK，修改包内素材请先另存工程副本。',
+      '单击工程资源或素材库中的素材即可预览。滚轮缩放图片，拖动平移，双击切换原大与适应窗口；← / → 翻页，R 旋转，F 全屏。音视频可拖动进度条、调整音量与倍速，Page Up / Page Down 切换文件。剧本和配置旁的眼睛按钮可只读查看当前内容。' +
+        (macStudio ? '素材格式转换需要 FFmpeg，可通过 Homebrew 安装。' : '内置 FFmpeg 会按工程设置转换格式。') +
+        '原版优先使用 PAK，修改包内素材请先另存工程副本。',
     ],
     [
       '试玩',
@@ -276,11 +282,13 @@ function help() {
     ],
     [
       '发布',
-      'F7 检查脚本。可导出 Windows 游戏、PyMO 工程，或生成适用于 PyMO 1.2 安卓版的工程包。自定义遮罩与图片菜单在内置播放器中会简化。',
+      macStudio ? 'F7 检查脚本。可导出工程 ZIP、PAK，或生成适用于 PyMO 1.2 安卓版的工程包。Windows 游戏导出需使用 Windows 版。' :
+        'F7 检查脚本。可导出 Windows 游戏、PyMO 工程，或生成适用于 PyMO 1.2 安卓版的工程包。自定义遮罩与图片菜单在内置播放器中会简化。',
     ],
     [
       'CPyMO 与 YukimiScript',
-      '在「转译 → 转为 CPyMO 工程」生成独立的 .ykm 工程。打开新工程后可实时预览、查阅语法，用「平台转换」处理资源，或选择本机 cpymo.exe 试玩。',
+      macStudio ? '在「转译 → 转为 CPyMO 工程」生成独立的 .ykm 工程。打开新工程后可实时预览、查阅语法，并按 F5 编译试玩。' :
+        '在「转译 → 转为 CPyMO 工程」生成独立的 .ykm 工程。打开新工程后可实时预览、查阅语法，用「平台转换」处理资源，或选择本机 cpymo.exe 试玩。',
     ],
     [
       '交叉引用',
@@ -299,7 +307,7 @@ function help() {
       '保存改动会在 .pymo-history 中保留脚本上一个版本。在“文件 → 历史版本”选择并恢复后，按 Ctrl+S 写入。',
     ],
   ])
-    m.body.append(el('b', '', title), el('p', 'hint', text));
+    m.body.append(el('b', '', title), el('p', 'hint', shortcutText(text)));
   if (!isYukimi())
     m.add('指令参考', () => {
       m.close();
@@ -481,8 +489,9 @@ async function act(id, options) {
           div('about-logo'),
           put(
             div(''),
-            el('strong', '', 'PyMO Studio ' + project.version + ' · Windows x64'),
-            div('about-description', 'Windows 10 / 11 中文视觉小说编辑器 · PyMO / CPyMO'),
+            el('strong', '', 'PyMO Studio ' + project.version + ' · ' +
+              (macStudio ? 'macOS ' + (studio.arch === 'arm64' ? 'Apple Silicon' : 'Intel') : 'Windows x64')),
+            div('about-description', (macStudio ? 'macOS' : 'Windows 10 / 11') + ' 中文视觉小说编辑器 · PyMO / CPyMO'),
           ),
         ),
         studioIdentity(),
@@ -502,7 +511,7 @@ window.addEventListener(
   'keydown',
   (e) => {
     if (!$('boot').hidden) return;
-    if (!playing && e.key === 'F1' && e.shiftKey && !e.ctrlKey && !e.altKey && !e.isComposing) {
+    if (!playing && e.key === 'F1' && e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && !e.isComposing) {
       e.preventDefault();
       e.stopPropagation();
       if (!e.repeat) safe(() => invoke('manual'))();
@@ -510,8 +519,9 @@ window.addEventListener(
     }
     if (!project || e.isComposing || document.querySelector('dialog[open]') || playing) return;
     const k = e.key.toLowerCase();
-    if (e.ctrlKey && ['z', 'y'].includes(k) && e.target.matches?.('input,textarea,select')) return;
-    let name = e.ctrlKey
+    const mod = shortcutMod(e);
+    if (mod && ['z', 'y'].includes(k) && e.target.matches?.('input,textarea,select')) return;
+    let name = mod
       ? {
           z: e.shiftKey ? 'redo' : 'undo',
           y: 'redo',
