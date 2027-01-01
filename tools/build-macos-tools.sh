@@ -54,7 +54,7 @@ tools=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)
 exec "$tools/ykmc-runtime/YukimiScript.CommandLineTool" "$@"
 LAUNCHER
 chmod 755 "$stage/ykmc"
-lipo -verify_arch "$macho_arch" "$stage/ykmc-runtime/YukimiScript.CommandLineTool"
+lipo "$stage/ykmc-runtime/YukimiScript.CommandLineTool" -verify_arch "$macho_arch"
 
 # Preserve the compiler and .NET runtime licenses.
 cp -- "$src/LICENSE" "$stage/YukimiScript-LICENSE.txt"

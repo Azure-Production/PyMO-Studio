@@ -229,7 +229,7 @@ async function build(arch) {
     }
     await icon(contents, temp);
     await archive(resources, temp, arch);
-    run('/usr/bin/lipo', ['-verify_arch', arch === 'x64' ? 'x86_64' : arch, binary]);
+    run('/usr/bin/lipo', [binary, '-verify_arch', arch === 'x64' ? 'x86_64' : arch]);
     sign(app);
     run('/usr/bin/codesign', ['--verify', '--deep', '--strict', app]);
 
