@@ -3,7 +3,7 @@ function addStudioCredits(host) {
   for (const text of [
     'PyMO © 2011 chen_xin_ming',
     'CPyMO © 2020 Seng-Jik 许兴逸 · 基于 PyMO 的 C 语言重构版',
-    'PyMO Studio © 2026 Azure Production By KonataLover',
+    'PyMO Studio © 2026–2027 Azure Production By KonataLover',
   ]) {
     const line = document.createElement('div');
     const split = text.startsWith('CPyMO') ? ' · ' : ' Azure Production';

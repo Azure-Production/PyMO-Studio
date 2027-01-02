@@ -30,6 +30,8 @@ jobs:
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
           ffmpeg.exe -version
+          $ffmpegPath = (Get-Command ffmpeg.exe -ErrorAction Stop).Source
+          "PYMO_FFMPEG=$ffmpegPath" >> $env:GITHUB_ENV
       - name: Rebuild editor assets
         run: node prepare.cjs
       - name: Run Node tests

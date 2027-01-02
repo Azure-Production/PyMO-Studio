@@ -792,6 +792,18 @@ async function action(cmd, a) {
         throw e;
       }
     }
+    case 'debugSource': {
+      const target = project;
+      if (!target || target.root !== a.root) throw Error('当前工程已更换，请重试。');
+      try {
+        const result = await require('./debug-source').prepare(target, a.doc, app.getPath('temp'));
+        if (project !== target) throw Error('当前工程已更换，请重试。');
+        return result;
+      } catch (e) {
+        if (e.issues?.length) return { issues: e.issues };
+        throw e;
+      }
+    }
     case 'compileSource': {
       const target = project;
       if (target?.root !== a.root || target?.projectType !== 'cpymo') throw Error('请先打开 CPyMO 源工程。');

@@ -630,6 +630,52 @@
       state.chars.sort((a, b) => a.layer - b.layer);
       return snapshot();
     }
+    // Debugger positions refer to the next executable source row, before its
+    // effects have happened. Looking ahead must not advance the interpreter.
+    function location() {
+      if (state.ended) return null;
+      const rows = files.get(state.file)?.rows;
+      if (!rows) return { file: state.file, line: 1, cmd: '', raw: '' };
+      for (let i = state.pc; i < rows.length; i++) {
+        const row = rows[i];
+        if (row) return { file: state.file, line: row.line, cmd: row.cmd, raw: row.raw };
+      }
+      return null;
+    }
+    function choose(choiceIndex) {
+      if (!state.choices.length) return snapshot();
+      if (!Number.isInteger(choiceIndex) || choiceIndex < 0 || choiceIndex >= state.choices.length) {
+        return { ...snapshot(), error: '请选择列表中的有效选项。' };
+      }
+      state.vars.FSEL = state.choiceMap[choiceIndex];
+      clearMenu();
+      return finishFrame();
+    }
+    function step(choiceIndex) {
+      state.events = [];
+      if (state.ended) return snapshot();
+      if (state.choices.length) {
+        if (choiceIndex == null) return snapshot();
+        const selected = choose(choiceIndex);
+        if (selected.error) return selected;
+      }
+      try {
+        const script = files.get(state.file);
+        if (!script) return fail('找不到入口脚本「' + state.file + '」。', 'MISSING_START_SCRIPT');
+        while (state.pc < script.rows.length) {
+          const row = script.rows[state.pc++];
+          if (!row) continue;
+          state.line = row.line;
+          state.pc = row.end;
+          onVisit?.(state.file, row);
+          execute(row, false);
+          if (!state.choices.length && !location()) state.ended = true;
+          return finishFrame();
+        }
+        state.ended = true;
+        return finishFrame();
+      } catch (e) { return fail(e.message, e.code); }
+    }
     function next(choiceIndex) {
       state.events = [];
       if (state.ended) return snapshot();
@@ -705,7 +751,7 @@
       state = loaded;
       return finishFrame();
     }
-    return { next, seek, restore, snapshot };
+    return { next, step, choose, location, seek, restore, snapshot };
   }
 
   const api = { commands, check, create, visitAssets, visitScriptRows, waitMilliseconds, isLegacySoundStop, parse, listNames, syntax };

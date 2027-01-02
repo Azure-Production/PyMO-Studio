@@ -9,6 +9,8 @@ import {
   highlightSpecialChars,
   Decoration,
   ViewPlugin,
+  gutter,
+  GutterMarker,
 } from '@codemirror/view';
 import {
   defaultKeymap,
@@ -168,6 +170,67 @@ window.createEditor = function (parent, onUpdate, project, onHistory) {
     wrapped = true,
     readOnly = false;
   const lock = new Compartment();
+  const debug = new Compartment();
+  class DebugMarker extends GutterMarker {
+    constructor(breakpoint, execution) {
+      super();
+      this.breakpoint = breakpoint;
+      this.execution = execution;
+    }
+    eq(other) {
+      return this.breakpoint === other.breakpoint && this.execution === other.execution;
+    }
+    toDOM() {
+      const marker = document.createElement('span');
+      marker.className =
+        'debug-gutter-dot' +
+        (this.breakpoint ? ' breakpoint' : '') +
+        (this.execution ? ' execution' : '');
+      marker.textContent = this.execution ? '▶' : '●';
+      marker.title = this.execution
+        ? '下一条执行指令 · 单击切换断点'
+        : this.breakpoint
+          ? '删除断点'
+          : '设置断点';
+      return marker;
+    }
+  }
+  let debugState = { breakpoints: [], line: null };
+  function debugExtensions() {
+    const marks = [],
+      points = new Set(debugState.breakpoints);
+    if (view)
+      for (const n of [...new Set([...points, debugState.line])]
+        .filter((n) => n > 0 && n <= view.state.doc.lines)
+        .sort((a, b) => a - b)) {
+        const current = n === debugState.line;
+        if (current || points.has(n))
+          marks.push(
+            Decoration.line({
+              class: current ? 'cm-debug-execution' : 'cm-debug-breakpoint',
+            }).range(view.state.doc.line(n).from),
+          );
+      }
+    return [
+      gutter({
+        class: 'cm-debug-gutter',
+        initialSpacer: () => new DebugMarker(false, false),
+        lineMarker: (v, line) => {
+          const n = v.state.doc.lineAt(line.from).number;
+          return new DebugMarker(points.has(n), n === debugState.line);
+        },
+        domEventHandlers: {
+          mousedown: (v, line, event) => {
+            if (event.button !== 0) return false;
+            window.DebugUI?.toggleBreakpoint(file, v.state.doc.lineAt(line.from).number);
+            event.preventDefault();
+            return true;
+          },
+        },
+      }),
+      EditorView.decorations.of(Decoration.set(marks)),
+    ];
+  }
   const permission = () => [
     EditorState.readOnly.of(readOnly),
     EditorView.editable.of(!readOnly),
@@ -259,6 +322,7 @@ window.createEditor = function (parent, onUpdate, project, onHistory) {
       : null;
   };
   const extensions = [
+    debug.of(debugExtensions()),
     lineNumbers(),
     highlightActiveLineGutter(),
     highlightActiveLine(),
@@ -382,6 +446,10 @@ window.createEditor = function (parent, onUpdate, project, onHistory) {
     replaceRows,
     diagnostics,
     setReadOnly,
+    debugMarkers(value) {
+      debugState = value;
+      view.dispatch({ effects: debug.reconfigure(debugExtensions()) });
+    },
     replay,
     reset() {
       file = null;

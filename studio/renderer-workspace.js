@@ -237,6 +237,7 @@ function jump(k, n, focus = true) {
     if (board) story();
   }
   renderPosition();
+  DebugUI.markEditor();
   if (focus && !board) editor.view.focus();
   if (board) focusShot(true);
 }
@@ -336,6 +337,7 @@ function focusShot(scroll) {
 }
 async function setProject(pr) {
   if (!pr) return;
+  DebugUI.reset();
   AssetPreview.close();
   clearTimeout(checkTimer);
   clearTimeout(redrawTimer);
@@ -401,6 +403,7 @@ function onEdit(value) {
   if (opening || !file) return;
   if (value !== null) {
     project.scripts[file] = value;
+    DebugUI.invalidate();
     vm = null;
     caption();
     clearTimeout(checkTimer);
@@ -580,6 +583,7 @@ function dock() {
     ...(isYukimi() ? [] : [['outline', '剧情大纲', 'ListTree']]),
     ['issues', '问题  ' + issues.length, 'CircleAlert'],
     ['log', '输出', 'Terminal'],
+    ['debug', 'Debug 平台', 'Bug'],
   ];
   $('console').classList.toggle('fold', fold);
   put(
@@ -597,7 +601,9 @@ function dock() {
   );
   const h = $('dockBody');
   h.replaceChildren();
+  $('console').classList.toggle('debug-dock', deck === 'debug' && !fold);
   if (fold) return;
+  if (deck === 'debug') return DebugUI.render(h);
   if (deck === 'log') {
     for (const msg of logs) {
       const row = div('log', msg);

@@ -1,0 +1,8 @@
+/node_modules/
+/outputs/
+/.win-build-*/
+/*-qa-*/
+/release-check-*/
+*.log
+Thumbs.db
+.DS_Store

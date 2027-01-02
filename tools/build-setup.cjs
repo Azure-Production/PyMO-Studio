@@ -73,7 +73,7 @@ function compileInstaller({staging, target, setup, version = require('../package
     fs.writeFileSync(asset('metadata.cs'), [
       'using System.Reflection;',
       '[assembly: AssemblyTitle("'+title+'")]','[assembly: AssemblyProduct("PyMO Studio")]',
-      '[assembly: AssemblyCompany("Azure Production")]','[assembly: AssemblyCopyright("PyMO Studio © 2026 Azure Production By KonataLover")]','[assembly: AssemblyVersion("'+windows+'")]',
+      '[assembly: AssemblyCompany("Azure Production")]','[assembly: AssemblyCopyright("PyMO Studio © 2026–2027 Azure Production By KonataLover")]','[assembly: AssemblyVersion("'+windows+'")]',
       '[assembly: AssemblyFileVersion("'+windows+'")]','[assembly: AssemblyInformationalVersion("'+display+'")]'
     ].join('\n'));
     fs.writeFileSync(asset('size.txt'), String(bytes));

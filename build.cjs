@@ -102,7 +102,7 @@ async function writeExecutable(src, target) {
       info.setStringValues(locale,{
         CompanyName:'Azure Production', ProductName:product, FileDescription:product+' · 视觉小说创作工作台',
         OriginalFilename:exeName, InternalName:exeName, ProductVersion:release.display, FileVersion:release.windows,
-        LegalCopyright:'PyMO Studio © 2026 Azure Production By KonataLover'
+        LegalCopyright:'PyMO Studio © 2026–2027 Azure Production By KonataLover'
       });
       info.removeStringValue(locale,'SquirrelAwareVersion');
     }

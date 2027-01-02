@@ -7,12 +7,12 @@
 
 <p align="center">
   <strong>在 Windows 上创作、试玩和发布 PyMO 与 CPyMO 视觉小说</strong><br>
-  Windows 10 / 11 · x64 · 简体中文 · 26.0（261230）
+  Windows 10 / 11 · x64 · 简体中文 · 27.0（270102）
 </p>
 
 <p align="center">
-  <a href="https://github.com/Azure-Production/PyMO-Studio/releases/download/v26.0-261230/PyMO-Studio-26.0-261230-Setup-x64.exe"><strong>下载安装版</strong></a> ·
-  <a href="https://github.com/Azure-Production/PyMO-Studio/releases/download/v26.0-261230/PyMO-Studio-26.0-261230-Portable-x64.zip"><strong>下载便携版</strong></a> ·
+  <a href="https://github.com/Azure-Production/PyMO-Studio/releases/download/v27.0-270102/PyMO-Studio-27.0-270102-Setup-x64.exe"><strong>下载安装版</strong></a> ·
+  <a href="https://github.com/Azure-Production/PyMO-Studio/releases/download/v27.0-270102/PyMO-Studio-27.0-270102-Portable-x64.zip"><strong>下载便携版</strong></a> ·
   <a href="https://github.com/Azure-Production/PyMO-Studio/releases">全部版本与校验文件</a>
 </p>
 
@@ -76,6 +76,35 @@ x:等一下，那辆车上好像有人。
 
 </details>
 
+## Debug 平台
+
+按 **F6** 打开 Debug 平台，点击「开始」从工程入口创建调试会话。在行号左侧点击或按 **F9** 设置断点，按 **F8** 运行到断点，按 **F10** 执行下一条指令。遇到分支时在平台中选择路线，也可随时暂停、重启或停止调试。
+
+![Debug 平台：编辑器标记断点和执行位置，下方面板显示会话变量、调用栈、分支选项与执行日志。](./docs/images/debug-pymo.png)
+
+平台显示暂停位置、断点、会话变量、调用栈与执行日志，点击位置可回到剧本。PyMO 从工程入口执行当前编辑内容；CPyMO 先编译当前工程，再把执行位置和断点映射回 `.ykm` 源行。两种工程都支持未保存的编辑，另见 [CPyMO 调试界面](./docs/images/debug-cpymo.png)。
+
+| 快捷键 | 操作 |
+| :-- | :-- |
+| **F6** | 打开 Debug 平台 |
+| **F9** | 添加或取消当前行断点 |
+| **F8** | 开始或继续调试 |
+| **F10** | 执行下一条指令 |
+| **Shift+F5** | 停止调试；没有调试会话时从当前行试玩 |
+
+断点按工程保留。标签、注释、空白和选项文字上的断点会对应到后续可执行行，未绑定的断点会明确标记。修改变量只影响当前会话；修改剧本或工程设置后需重新开始调试。Debug 使用 Studio 内置预览运行时，实际目标平台的媒体、系统界面和时序仍需用对应播放器核对。详见[断点调试手册](./manual/guide.md#debug-平台与断点调试)。
+
+## 下载 27.0（270102）
+
+| 文件 | 用途 |
+| :-- | :-- |
+| [安装版 · Setup-x64.exe](https://github.com/Azure-Production/PyMO-Studio/releases/download/v27.0-270102/PyMO-Studio-27.0-270102-Setup-x64.exe) | 在 Windows 10 / 11 x64 上安装或升级。 |
+| [便携版 · Portable-x64.zip](https://github.com/Azure-Production/PyMO-Studio/releases/download/v27.0-270102/PyMO-Studio-27.0-270102-Portable-x64.zip) | 完整解压后运行 `PyMO Studio/PyMO Studio.exe`。 |
+| [完整源码 · Source.zip](https://github.com/Azure-Production/PyMO-Studio/releases/download/v27.0-270102/PyMO-Studio-27.0-270102-Source.zip) | 包含构建脚本、测试和手册源码。 |
+| [SHA-256 校验值](https://github.com/Azure-Production/PyMO-Studio/releases/download/v27.0-270102/SHA256SUMS-27.0-270102.txt) | 核对上述三个文件的完整性。 |
+
+本版新增功能与验证结果见[27.0 更新提要](./docs/releases/27.0-270102.md)，历史版本见[更新记录](./CHANGELOG.md)。
+
 ## 从剧本到发布
 
 - **调整画面**：在分镜中选择对白，试排字体、字号和姓名颜色。在场景预览中拖动选项，检查按钮的实际点击范围。
@@ -94,7 +123,7 @@ x:等一下，那辆车上好像有人。
 
 ## 从源码运行
 
-在 Windows x64 上安装 Node.js 22.16 或更高版本和 npm。使用仓库源码或[发行版源码包](https://github.com/Azure-Production/PyMO-Studio/releases/download/v26.0-261230/PyMO-Studio-26.0-261230-Source.zip)，在 `package.json` 所在目录执行：
+在 Windows x64 上安装 Node.js 22.16 或更高版本和 npm。使用仓库源码或[发行版源码包](https://github.com/Azure-Production/PyMO-Studio/releases/download/v27.0-270102/PyMO-Studio-27.0-270102-Source.zip)，在 `package.json` 所在目录执行：
 
 ```powershell
 npm ci
@@ -127,7 +156,7 @@ CPyMO 由许兴逸（Seng-Jik）用 C 语言重写经典 PyMO 引擎。Studio �
 - **PyMO** © 2011 chen_xin_ming · [原版许可](./studio/PYMO-LICENSE.txt)
 - **CPyMO** © 2020 Seng-Jik 许兴逸及贡献者 · [工具与对应源码](./vendor-cpymo/CPyMO-README.txt) · [AGPL-3.0](./vendor-cpymo/CPyMO-AGPL-3.0.txt)
 - **YukimiScript** · [编译器与脚本库说明](./vendor-yukimi/YukimiScript-NOTICES.txt)
-- **PyMO Studio** © 2026 Azure Production By KonataLover · [MIT](./LICENSE) · [第三方许可](./studio/NOTICES.txt) · [示例作品署名](./studio/eden/CREDITS.txt)
+- **PyMO Studio** © 2026–2027 Azure Production By KonataLover · [MIT](./LICENSE) · [第三方许可](./studio/NOTICES.txt) · [示例作品署名](./studio/eden/CREDITS.txt)
 
 <p align="center">
   <picture>

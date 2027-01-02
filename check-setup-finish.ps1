@@ -1,7 +1,7 @@
 ﻿param(
   [Parameter(Mandatory = $true)][string]$Setup,
   [string]$Screenshots,
-  [string]$ExpectedVersion = '26.0（261230）'
+  [string]$ExpectedVersion = '27.0（270102）'
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase

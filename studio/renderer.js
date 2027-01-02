@@ -199,6 +199,7 @@ async function compileEditorSource() {
 }
 async function play(here) {
   if (playing) return;
+  DebugUI.stop();
   const scripts = isYukimi() ? await compileEditorSource() : project.scripts;
   if (!scripts) return;
   const host = $('player');
@@ -310,6 +311,7 @@ function help() {
 }
 async function act(id, options) {
   if (busy || !project || playing) return;
+  if (id.startsWith('debug')) return DebugUI.action(id);
   if (!hasAction(id)) {
     if (id === 'here') return toast('YukimiScript 试玩从游戏入口开始。请按 F5。');
     return;
@@ -524,7 +526,16 @@ window.addEventListener(
           '-': 'zoomOut',
           w: 'closeTab',
         }[k]
-      : { f2: 'renameScript', f5: e.shiftKey ? 'here' : 'run', f7: 'check', f1: 'commands' }[k];
+      : {
+          f2: 'renameScript',
+          f5: e.shiftKey ? (DebugUI.active() ? 'debugStop' : 'here') : 'run',
+          f6: 'debugOpen',
+          f7: 'check',
+          f8: 'debugContinue',
+          f9: 'debugBreakpoint',
+          f10: 'debugStep',
+          f1: 'commands',
+        }[k];
     if (!name) return;
     e.preventDefault();
     e.stopPropagation();
